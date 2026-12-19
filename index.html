@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darija 每日一练（离线版）</title>
+<meta name="claude:search" content="一个像多邻国那样的摩洛哥阿拉伯语（Darija）闯关学习网页，附带一点塔谢尔希特柏柏尔语。每个单元有新词课、练习课、情景对话小故事、宝箱和单元挑战，题型包括看图选词、句子填空、回答对方、连线配对、拼句子、拼写、听力和口语跟读。带经验值、等级、连胜、红心、每日任务，以马若雷勒蓝为主色，有茶壶吉祥物，手机上有底部导航栏。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#16203f,#eef1ff);--mute:light-dark(#5d6787,#a9b1d6);--blue:#2648c4;--blue2:light-dark(#1b3596,#3a5fe0);--sun:#f2b632;--red:#d6435a;--ok:#14935f;--card:light-dark(#f2f4fb,#161e48);--line:light-dark(#dfe3f1,#2a3468)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Baloo 2",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl}
+.tf{font-family:"Noto Sans Tifinagh",sans-serif}
+[hidden]{display:none!important}
+.muted{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand h1{font-size:26px;line-height:1.05;margin:0;font-weight:800}
+.brand small{display:block;font-size:13px;opacity:.85;font-weight:500}
+.stats{display:flex;gap:6px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 11px;font-weight:700;font-size:17px}
+.stat svg{width:20px;height:20px}
+nav{max-width:1100px;margin:auto;padding:0 16px;display:flex;gap:4px}
+nav button{background:none;border:0;color:#fff;opacity:.75;padding:8px 14px;font-weight:700;font-size:17px;border-bottom:4px solid transparent;min-height:44px;display:flex;align-items:center;gap:6px}
+nav button svg{width:22px;height:22px}
+nav button[aria-selected=true]{opacity:1;border-color:var(--sun)}
+@media(max-width:820px){
+ .brand h1{font-size:21px}.brand small{display:none}.brand svg{width:38px;height:38px}
+ .top{padding:8px 12px;gap:8px}.stat{font-size:15px;padding:2px 9px}
+ nav{position:fixed;bottom:0;left:0;right:0;max-width:none;background:var(--bg);border-top:2px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around;z-index:6}
+ nav button{color:var(--mute);opacity:1;flex-direction:column;gap:0;font-size:12px;padding:4px 8px;border:0;border-radius:12px;flex:1}
+ nav button[aria-selected=true]{color:var(--blue2);background:light-dark(#e8edff,#1d2a6a)}
+ body{padding-bottom:74px}
+}
+</style>
+<header>
+  <div class="top">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><use href="#pot"/></svg>
+      <div><h1>Darija 每日一练</h1><small>摩洛哥阿拉伯语 + 一点塔谢尔希特语</small></div>
+    </div>
+    <div class="stats">
+      <span class="stat" title="等级" id="sLvl">Lv 1</span>
+      <span class="stat" title="连胜天数"><svg viewBox="0 0 24 24"><path fill="#f2b632" d="M12 2c1 4 5 5 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 0-9z"/></svg><span id="sStreak">0</span></span>
+      <span class="stat" title="总经验值"><svg viewBox="0 0 24 24"><path fill="#ffe08a" d="M12 2l3 7 7 .6-5.3 4.6L18.3 22 12 18l-6.3 4 1.6-7.8L2 9.6 9 9z"/></svg><span id="sXp">0</span></span>
+      <span class="stat" title="红心"><svg viewBox="0 0 24 24"><path fill="#ff6b81" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span id="sHearts">5</span></span>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="learn" aria-selected="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2 9l10 6 8-4.8V17h2V9z"/><path fill="currentColor" d="M6 13v4c0 1.5 3 3 6 3s6-1.5 6-3v-4l-6 3.6z"/></svg>学习</button>
+    <button role="tab" data-tab="quest" aria-selected="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v4H4zM4 10h16v10H4zm4 3v2h8v-2z"/></svg>任务</button>
+    <button role="tab" data-tab="review" aria-selected="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-1.8-4.2L14 10h6V4l-2.3 2.3A8 8 0 0 0 12 4z"/></svg>复习</button>
+    <button role="tab" data-tab="dict" aria-selected="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h12a2 2 0 0 1 2 2v16l-3-2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h8V7zm0 4v2h6v-2z"/></svg>词典</button>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="potbody" viewBox="0 0 64 64">
+    <path d="M14 30 Q4 24 6 14 Q9 20 17 27Z" fill="#c98f12"/>
+    <path d="M47 28 Q60 26 58 40 Q55 46 48 42" fill="none" stroke="#c98f12" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="32" cy="42" rx="18" ry="15" fill="#f2b632"/>
+    <path d="M20 30 Q32 12 44 30Z" fill="#f2b632"/>
+    <circle cx="32" cy="15" r="3.5" fill="#c98f12"/>
+    <rect x="16" y="54" width="32" height="5" rx="2.5" fill="#c98f12"/>
+    <circle cx="22" cy="46" r="2.4" fill="#ff8a8a" opacity=".7"/><circle cx="42" cy="46" r="2.4" fill="#ff8a8a" opacity=".7"/>
+  </symbol>
+  <symbol id="pot" viewBox="0 0 64 64"><use href="#potbody"/>
+    <circle cx="26" cy="41" r="2.6" fill="#16203f"/><circle cx="38" cy="41" r="2.6" fill="#16203f"/>
+    <path d="M27 48 Q32 52 37 48" fill="none" stroke="#16203f" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="potjoy" viewBox="0 0 64 64"><use href="#potbody"/>
+    <path d="M23 42 Q26 38 29 42M35 42 Q38 38 41 42" fill="none" stroke="#16203f" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M26 47 Q32 55 38 47Z" fill="#16203f"/></symbol>
+  <symbol id="potsad" viewBox="0 0 64 64"><use href="#potbody"/>
+    <circle cx="26" cy="42" r="2.4" fill="#16203f"/><circle cx="38" cy="42" r="2.4" fill="#16203f"/>
+    <path d="M27 50 Q32 46 37 50" fill="none" stroke="#16203f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M40 45 q1 3 0 4" stroke="#6ab8ff" stroke-width="2" fill="none"/></symbol>
+</svg>
+
+<style>
+main{max-width:1100px;margin:auto;padding:18px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding-top:12px}main>aside{display:none}}
+.unit{margin-bottom:22px}
+.ubar{border-radius:18px;padding:14px 18px;color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:112px;z-index:2}
+@media(max-width:820px){.ubar{top:58px;padding:10px 14px}.ubar h2{font-size:20px}.ubar p{font-size:13px}}
+.ubar h2{margin:0;font-size:23px;line-height:1.1}
+.ubar p{margin:2px 0 0;opacity:.9;font-size:15px}
+.ubar .tip{margin-left:auto;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);border-radius:12px;padding:4px 12px;font-weight:700;min-height:44px;color:#fff}
+.path{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 0 4px}
+.nwrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.node{width:74px;height:74px;border-radius:50%;border:0;font-weight:800;font-size:24px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.25);position:relative;display:grid;place-items:center}
+.node svg{width:36px;height:36px}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.node.story{border-radius:22px}
+.node.chest{background:var(--sun)!important;color:#5b3a00}
+.node.lock{background:var(--line)!important;color:var(--mute);box-shadow:0 7px 0 rgba(0,0,0,.12)}
+.node .cr{position:absolute;bottom:-8px;right:-8px;background:var(--sun);color:#16203f;font-size:12px;border-radius:999px;padding:0 7px;border:2px solid var(--bg)}
+.node.cur{outline:5px solid var(--sun);outline-offset:4px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.nlabel{font-size:13px;color:var(--mute);margin-top:-4px}
+.startbub{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:800;color:var(--blue2);font-size:14px}
+.parthead{background:var(--card);border-radius:18px;padding:16px 18px;margin:6px 0 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.parthead b{font-size:22px;line-height:1.15;color:var(--blue2)}
+.parthead span{color:var(--mute);font-size:15px}
+.trophy{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mute);font-size:14px;margin-top:6px}
+.side .card{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.side h3{margin:0 0 8px;font-size:19px}
+.bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:999px;transition:width .4s}
+.quest{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:12px}
+.quest .qi{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg);font-weight:800;color:var(--blue2)}
+.quest .qi.ok{background:var(--ok);color:#fff}
+.quest p{margin:0;font-weight:700;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 12px;font-weight:700;min-height:42px}
+.chip[aria-pressed=true]{border-color:var(--blue);color:var(--blue2);background:light-dark(#e8edff,#1d2a6a)}
+.mascot{display:flex;gap:12px;align-items:flex-start}
+.mascot svg{flex:none}
+.bubble{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:15px;border:2px solid var(--line)}
+</style>
+<main id="learn">
+  <section id="pathWrap" aria-label="学习路线"></section>
+  <aside class="side" id="sideA"></aside>
+</main>
+
+<style>
+.pane{max-width:900px;margin:auto;padding:20px 16px 60px}
+.pane h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:12px 26px;font-weight:800;font-size:18px;color:#fff;background:var(--blue);box-shadow:0 5px 0 var(--blue2);min-height:52px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blue2)}
+.big:disabled{background:var(--line);color:var(--mute);box-shadow:0 5px 0 rgba(0,0,0,.12);cursor:not-allowed}
+.ghost{background:none;border:2px solid var(--line);border-radius:16px;padding:10px 18px;font-weight:800;color:var(--mute);min-height:52px}
+.weak{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.weak div{background:var(--card);border-radius:14px;padding:10px 12px}
+.weak b{display:block;font-size:18px}
+.meter{display:flex;gap:3px;margin-top:6px}.meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--ok)}
+</style>
+<section id="quest" class="pane side" hidden></section>
+<section id="review" class="pane" hidden>
+  <h2>复习薄弱词</h2>
+  <p class="muted">挑出你最不熟的词再练一轮，题型随机混合。复习不扣红心，做完还能恢复 1 颗红心。</p>
+  <button class="big" id="startReview">开始复习</button>
+  <div class="weak" id="weakList"></div>
+</section>
+
+<style>
+#dictQ{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:10px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:700}
+td.ar,td.tf{font-size:20px;text-align:right}
+.src{background:var(--card);border-radius:16px;padding:14px 18px;margin-top:22px;font-size:15px}
+.src h3{margin:0 0 6px}
+.snd{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.snd div{background:var(--card);border-radius:14px;padding:10px 12px;font-size:15px}
+.snd b{font-size:20px;color:var(--blue2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="dict" class="pane" hidden>
+  <h2>词典</h2>
+  <p class="muted">课程里的所有词。拉丁拼写里的 <b>3</b> 代表喉音 ع，<b>kh</b>、<b>gh</b>、<b>q</b> 见下方发音说明。</p>
+  <div class="snd">
+    <div><b>3</b>（ع）喉咙收紧发出的“啊”，像压着嗓子说“啊”。例：b3id</div>
+    <div><b>kh</b>（خ）像带摩擦的“喝”，德语 Bach 的 ch。例：khobz</div>
+    <div><b>gh</b>（غ）像法语的小舌音 r，漱口的感觉。例：ghali</div>
+    <div><b>q</b>（ق）比 k 更靠喉咙深处。例：qhwa、qrib</div>
+    <div><b>h</b>（ح）用力呵出的气音，比汉语 h 更“擦”。例：lhsab</div>
+    <div><b>元音很少</b> Darija 常把元音吞掉，bzzaf 读“b-zzaf”，别加 u。</div>
+  </div>
+  <input id="dictQ" type="search" placeholder="搜索：中文、拉丁拼写或阿拉伯字母" aria-label="搜索词典">
+  <table class="stack"><thead><tr><th>拼写</th><th>原文</th><th>中文</th><th>英文</th><th>单元</th></tr></thead><tbody id="dictBody"></tbody></table>
+  <div class="src">
+    <h3>词汇来源</h3>
+    <p style="margin:0 0 6px"><b>摩洛哥阿拉伯语</b>按 Richard S. Harrell 编《A Dictionary of Moroccan Arabic: Moroccan-English》（Georgetown University Press，1966；2004 年重印）收录的词形整理，阿拉伯字母写法参照 Maamouri 编《The Georgetown Dictionary of Moroccan Arabic》（2019）的拼写惯例。</p>
+    <p style="margin:0 0 6px"><b>塔谢尔希特语</b>按 E. Destaing《Étude sur la tachelḥît du Soûs. Vocabulaire français-berbère》（Paris: Leroux，1920）整理，提非纳文字为现代标准写法。</p>
+    <p class="muted" style="margin:0">拉丁拼写改成了更易读的形式。情景对话里的句子是用这些词编写的日常对话。这两本词典都是纸质书，制作时没能在线逐页翻阅原文核对，到了当地请本地人再听一遍发音最可靠。</p>
+  </div>
+</section>
+
+<style>
+#lesson{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
+.lhead{max-width:900px;width:100%;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.x{background:none;border:0;font-size:30px;line-height:1;color:var(--mute);width:44px;height:44px}
+.prog{flex:1;height:18px;background:var(--line);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:999px;transition:width .3s}
+.lbody{flex:1;overflow-y:auto}
+.ex{max-width:700px;margin:0 auto;padding:6px 16px 30px}
+.kind{font-size:24px;font-weight:800;margin:4px 0 16px;line-height:1.2}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--blue2);background:light-dark(#e8edff,#1d2a6a);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.combo{display:inline-block;font-size:13px;font-weight:800;color:#5b3a00;background:var(--sun);border-radius:999px;padding:1px 10px;margin:0 0 6px 6px}
+.prompt{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.say{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px;font-size:26px;font-weight:700}
+.say .ar,.say .tf{font-size:32px;font-weight:500}
+.say small{display:block;font-size:15px;color:var(--mute);font-weight:500}
+.spk{width:52px;height:52px;border-radius:14px;border:0;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2);flex:none;display:inline-grid;place-items:center}
+.spk svg{width:26px;height:26px}
+.spk.huge{width:96px;height:96px;border-radius:24px}.spk.huge svg{width:46px;height:46px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--bg);padding:12px 16px;font-size:19px;font-weight:700;min-height:58px}
+.opt kbd{border:2px solid var(--line);border-radius:8px;font:13px "Baloo 2",sans-serif;padding:0 7px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:light-dark(#e8edff,#1d2a6a);color:var(--blue2)}
+.opt.good{border-color:var(--ok);color:var(--ok)}
+.opt.bad{border-color:var(--red);color:var(--red)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pic{flex-direction:column;justify-content:center;text-align:center;min-height:150px}
+.pic .em{font-size:58px;line-height:1.1}
+.intro{background:var(--card);border-radius:22px;padding:22px;text-align:center}
+.intro .em{font-size:56px;line-height:1}
+.intro .lat{font-size:40px;font-weight:800;line-height:1.1}
+.intro .scr{font-size:38px;margin:6px 0}
+.intro .zh{font-size:24px;font-weight:700}
+.intro .en{color:var(--mute)}
+.intro .note{margin-top:12px;background:var(--bg);border-radius:14px;padding:10px 14px;font-size:16px;text-align:left}
+.new{display:inline-block;background:var(--sun);color:#16203f;border-radius:999px;padding:0 12px;font-weight:800;font-size:14px;margin-bottom:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:grid;gap:12px}
+.match .opt{justify-content:center;text-align:center;font-size:17px}
+.match .opt.done{opacity:.35;pointer-events:none;border-color:var(--ok)}
+.ans{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:18px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--bg);padding:6px 14px;font-size:18px;font-weight:700;min-height:46px}
+.tile.used{visibility:hidden}
+.sent{font-size:24px;font-weight:700;line-height:1.8;background:var(--card);border-radius:18px;padding:14px 18px;margin-bottom:8px}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--blue);text-align:center;color:var(--blue2);padding:0 6px}
+.hint{color:var(--mute);margin:0 0 16px}
+.npc{display:flex;gap:10px;align-items:flex-end;margin-bottom:18px}
+.ava{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:20px}
+.line{background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:20px;font-weight:700}
+.line .tr{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.me .line{border-radius:18px 18px 4px 18px;background:light-dark(#e8edff,#1d2a6a);border-color:transparent}
+.me{flex-direction:row-reverse}
+.narr{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 16px}
+.trbtn{background:none;border:0;color:var(--blue2);font-weight:700;font-size:14px;padding:0;min-height:28px;text-decoration:underline}
+.typ{width:100%;font:inherit;font-size:22px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.mic{display:flex;flex-direction:column;align-items:center;gap:12px;margin:10px 0}
+.mic .spk.rec{background:var(--red);box-shadow:0 4px 0 #9c2a3c;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.heard{min-height:30px;font-size:18px;text-align:center}
+.score{font-weight:800;font-size:20px}
+.tutor{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:16px;display:flex;gap:10px}
+.foot{border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.foot .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.foot .msg{flex:1;font-size:16px;display:flex;gap:10px;align-items:center;min-width:200px}
+.foot .msg b{display:block;font-size:21px}
+.foot.ok{background:light-dark(#d9f5e7,#0f3a2a);border-color:transparent}
+.foot.ok .msg b{color:var(--ok)}
+.foot.no{background:light-dark(#fde2e6,#45131d);border-color:transparent}
+.foot.no .msg b{color:var(--red)}
+.foot.ok .big{background:var(--ok);box-shadow:0 5px 0 #0c6642}
+.foot.no .big{background:var(--red);box-shadow:0 5px 0 #9c2a3c}
+@media(max-width:600px){.foot .in .big{flex:1 1 100%}.kind{font-size:21px}.say{font-size:22px}.opt{font-size:17px}.sent{font-size:20px}}
+.done{max-width:520px;margin:auto;text-align:center;padding:24px 16px;position:relative}
+.done h2{font-size:38px;line-height:1.05;margin:10px 0;color:var(--blue2)}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.tiles3 div{border:2px solid var(--line);border-radius:16px;padding:10px 6px}
+.tiles3 b{display:block;font-size:28px;line-height:1.1}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:30;font-size:15px;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(8,12,35,.55);z-index:20;display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--bg);border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 8px;font-size:24px}
+.modal ul{padding-left:20px;margin:8px 0 16px}
+.modal li{margin-bottom:6px}
+</style>
+<div id="lesson" hidden>
+  <div class="lhead">
+    <button class="x" id="quit" aria-label="退出课程">×</button>
+    <div class="prog"><i id="progFill"></i></div>
+    <span class="stat" style="color:var(--red);background:none;font-weight:800"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#d6435a" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span id="lHearts">5</span></span>
+  </div>
+  <div class="lbody" id="lbody"><div class="ex" id="exBox"></div></div>
+  <div class="foot" id="foot"><div class="in"><div class="msg" id="footMsg"></div><button class="ghost" id="skipBtn" hidden>现在不方便说</button><button class="big" id="checkBtn" disabled>检查</button></div></div>
+</div>
+<div class="modal" id="modal" hidden><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ===================== 词汇数据 ===================== */
+/* lat 拉丁拼写 · sc 原文 · zh · en · pic 图片 · note · alt 可接受拼写 */
+const U=[
+{id:'greet',lang:'ary',color:'#2648c4',title:'打招呼',desc:'见面、问好、道谢、道别',
+ tips:['摩洛哥人见面很重视寒暄，先问好再办事，直接开口问价钱会显得生硬。','<b>Salam alaykum</b> 一定要回 <b>wa alaykum salam</b>。','<b>Labas?</b> 之后通常还会问家人好不好，笑着回 <b>labas, lhamdulillah</b> 就行。'],
+ words:[
+ {id:'salam',lat:'salam',sc:'سلام',zh:'你好',en:'hi',pic:'👋'},
+ {id:'salamal',lat:'salam alaykum',sc:'السلام عليكم',zh:'你好（正式）',en:'peace be upon you',note:'对方会回：wa alaykum salam',alt:['salam alikum','assalamu alaykum']},
+ {id:'labasq',lat:'labas?',sc:'لاباس؟',zh:'你好吗？',en:'how are you?',alt:['labas']},
+ {id:'labasa',lat:'labas, lhamdulillah',sc:'لاباس، الحمد لله',zh:'挺好，感谢真主',en:'fine, thank God',alt:['labas hamdulillah','labas lhamdullah']},
+ {id:'sbah',lat:'sbah lkhir',sc:'صباح الخير',zh:'早上好',en:'good morning',pic:'🌅',alt:['sbah el khir','sbah lkhayr']},
+ {id:'msa',lat:'msa lkhir',sc:'مسا الخير',zh:'晚上好',en:'good evening',pic:'🌙',alt:['msa el khir']},
+ {id:'shukran',lat:'shukran',sc:'شكرا',zh:'谢谢',en:'thank you',pic:'🙏',alt:['choukran','shokran']},
+ {id:'bslama',lat:'bslama',sc:'بسلامة',zh:'再见',en:'goodbye',alt:['beslama','bsslama']},
+ {id:'mrhba',lat:'mrhba',sc:'مرحبا',zh:'欢迎',en:'welcome',pic:'🤗',alt:['marhaba','mrehba']},
+ {id:'afak',lat:'afak',sc:'عافاك',zh:'请 / 劳驾',en:'please',note:'放在句尾最自然：lma afak（请给我水）',alt:['3afak']}
+ ],
+ phrases:[
+ {zh:'你好吗？挺好，感谢真主',lat:'labas? labas, lhamdulillah',sc:'لاباس؟ لاباس، الحمد لله'},
+ {zh:'早上好，谢谢',lat:'sbah lkhir, shukran',sc:'صباح الخير، شكرا'}
+ ],
+ story:{title:'民宿的早晨',who:'Hassan',role:'房东',ava:'#2648c4',scene:'到 Taghazout 的第一天早上，你在民宿门口遇到房东 Hassan。',steps:[
+  {npc:'sbah lkhir!',zh:'早上好！',ch:[{t:'sbah lkhir!',ok:1},{t:'msa lkhir!',r:'msa lkhir? daba sbah!',rz:'晚上好？现在是早上呀！'},{t:'bslama!',r:'bslama? yallah jiti!',rz:'再见？你才刚到呀！'}]},
+  {npc:'labas?',zh:'你好吗？',ch:[{t:'labas, lhamdulillah',ok:1,r:'lhamdulillah!',rz:'那就好！'},{t:'shukran',r:'shukran 3la ash?',rz:'谢什么呀？'},{t:'la',r:'la?! ash wqe3?',rz:'不好？怎么了？'}]},
+  {npc:'mrhba bik f Taghazout!',zh:'欢迎来到 Taghazout！',ch:[{t:'shukran bzzaf!',ok:1,r:'bla jmil!',rz:'不客气！'},{t:'smh liya',r:'3lash? ma derti walu!',rz:'为什么道歉？你什么都没做呀！'},{t:'msa lkhir',r:'hhh, daba sbah!',rz:'哈哈，现在是早上！'}]},
+  {q:'Hassan 刚才说 bla jmil，是什么意思？',ch:[{t:'不客气',ok:1},{t:'早上好'},{t:'再见'}]},
+  {npc:'yallah, bslama!',zh:'好啦，回头见！',ch:[{t:'bslama!',ok:1},{t:'sbah lkhir!',r:'hhh, bslama, bslama!',rz:'哈哈，是再见啦！'}]}
+ ]}},
+{id:'basic',lang:'ary',color:'#0f8a8a',title:'万能回应',desc:'是、不、好的、对不起、听不懂',
+ tips:['<b>Wakha</b>（好的）和 <b>safi</b>（行了/够了）是摩洛哥人一天说几百遍的词。','听不懂就说 <b>ma fhemtsh</b>，对方通常会放慢或换成法语、英语。','<b>Bzzaf</b> 既是“很多”也是“太……”：ghali bzzaf = 太贵了。'],
+ words:[
+ {id:'iyeh',lat:'iyeh',sc:'إيه',zh:'是的',en:'yes',pic:'👍',alt:['iyyeh']},
+ {id:'la',lat:'la',sc:'لا',zh:'不',en:'no',pic:'🙅'},
+ {id:'wakha',lat:'wakha',sc:'واخا',zh:'好的 / OK',en:'okay',pic:'👌',alt:['waxa']},
+ {id:'smh',lat:'smh liya',sc:'سمح ليا',zh:'对不起 / 借过',en:'excuse me, sorry',alt:['smeh liya','smhli','smah liya']},
+ {id:'blajmil',lat:'bla jmil',sc:'بلا جميل',zh:'不客气',en:"you're welcome"},
+ {id:'mzyan',lat:'mzyan',sc:'مزيان',zh:'好、不错',en:'good',pic:'⭐',alt:['mezyan','mzyane']},
+ {id:'shwiya',lat:'shwiya',sc:'شوية',zh:'一点点',en:'a little',pic:'🤏',alt:['chwiya','shwia']},
+ {id:'bzzaf',lat:'bzzaf',sc:'بزاف',zh:'很多 / 太…',en:'a lot, too much',alt:['bezzaf','bzaf']},
+ {id:'mafhemt',lat:'ma fhemtsh',sc:'ما فهمتش',zh:'我没听懂',en:"I didn't understand",pic:'🤷',alt:['mafhemtsh','ma fhemtch']},
+ {id:'safi',lat:'safi',sc:'صافي',zh:'好了 / 够了',en:"that's it, enough"}
+ ],
+ phrases:[
+ {zh:'对不起，我没听懂',lat:'smh liya, ma fhemtsh',sc:'سمح ليا، ما فهمتش'},
+ {zh:'好的，谢谢',lat:'wakha, shukran',sc:'واخا، شكرا'}
+ ],
+ story:{title:'冲浪店',who:'Yassine',role:'店员',ava:'#0f8a8a',scene:'你去冲浪店租板，店员 Yassine 说话飞快。',steps:[
+  {npc:'salam! bghiti tkri lplanche? lyum lmuja mzyana bzzaf, w...',zh:'你好！想租冲浪板吗？今天浪特别好，而且……',ch:[{t:'smh liya, ma fhemtsh',ok:1,r:'aah, smh liya!',rz:'啊，不好意思！'},{t:'bzzaf',r:'bzzaf? bzzaf ash?',rz:'很多？很多什么？'},{t:'safi',r:'safi? mazal ma bdina!',rz:'够了？我们还没开始呢！'}]},
+  {npc:'wash kathder b-ngliziya?',zh:'你会说英语吗？',ch:[{t:'iyeh, shwiya',ok:1,r:'mzyan!',rz:'太好了！'},{t:'la shukran',r:'la shukran? ma bi3t lik walu!',rz:'不用了谢谢？我还没卖你东西呢！'},{t:'bla jmil',r:'bla jmil? ma 3titek walu!',rz:'不客气？我还什么都没给你！'}]},
+  {npc:'wakha? lplanche hna.',zh:'好吗？冲浪板在这里。',ch:[{t:'wakha, shukran!',ok:1,r:'bla jmil!',rz:'不客气！'},{t:'ma fhemtsh',r:'hna! hna!',rz:'这里！这里！'}]},
+  {q:'Yassine 最后说的 bla jmil 是什么意思？',ch:[{t:'不客气',ok:1},{t:'对不起'},{t:'好的'}]}
+ ]}},
+{id:'me',lang:'ary',color:'#7b3fb8',title:'自我介绍',desc:'我、你、名字、家人',
+ tips:['跟男人说话用 <b>nta</b>，跟女人说话用 <b>nti</b>。','<b>Mmi</b>（我妈妈）、<b>bba</b>（我爸爸）介绍父母时用得上。','问“你会说英语吗”：<b>wash kathder b-ngliziya?</b> wash 是一般疑问句的开头。'],
+ words:[
+ {id:'ana',lat:'ana',sc:'أنا',zh:'我',en:'I',pic:'🙋'},
+ {id:'nta',lat:'nta',sc:'نتا',zh:'你（对男性）',en:'you (m.)',alt:['enta']},
+ {id:'nti',lat:'nti',sc:'نتي',zh:'你（对女性）',en:'you (f.)',alt:['enti']},
+ {id:'smiti',lat:'smiti',sc:'سميتي',zh:'我的名字（是）',en:'my name (is)',note:'smiti Lin = 我叫 Lin',alt:['smiyti']},
+ {id:'shnusmitek',lat:'shnu smitek?',sc:'شنو سميتك؟',zh:'你叫什么名字？',en:"what's your name?",alt:['chnu smitek','shnu smiytek','shno smitek']},
+ {id:'mnssin',lat:'ana mn ssin',sc:'أنا من الصين',zh:'我来自中国',en:"I'm from China",pic:'🇨🇳',alt:['ana men ssin','ana mn sin']},
+ {id:'mmi',lat:'mmi',sc:'مّي',zh:'我妈妈',en:'my mother',pic:'👩'},
+ {id:'bba',lat:'bba',sc:'بّا',zh:'我爸爸',en:'my father',pic:'👨'},
+ {id:'khuya',lat:'khuya',sc:'خويا',zh:'我的兄弟',en:'my brother',pic:'👦',alt:['khoya']},
+ {id:'khti',lat:'khti',sc:'ختي',zh:'我的姐妹',en:'my sister',pic:'👧',alt:['khiti']},
+ {id:'ngliziya',lat:'wash kathder b-ngliziya?',sc:'واش كتهضر بالنجليزية؟',zh:'你会说英语吗？',en:'do you speak English?',alt:['wash kathdr bngliziya','wach kathder bnglizia']}
+ ],
+ phrases:[
+ {zh:'我来自中国',lat:'ana mn ssin',sc:'أنا من الصين'},
+ {zh:'你叫什么名字？',lat:'shnu smitek?',sc:'شنو سميتك؟'},
+ {zh:'你会说英语吗？',lat:'wash kathder b-ngliziya?',sc:'واش كتهضر بالنجليزية؟'}
+ ],
+ story:{title:'出租车上',who:'Brahim',role:'司机',ava:'#7b3fb8',scene:'你们一家三口上了出租车，司机 Brahim 很爱聊天。（例子里的名字 Lin 换成你自己的。）',steps:[
+  {npc:'salam! shnu smitek?',zh:'你好！你叫什么名字？',ch:[{t:'smiti Lin',ok:1,r:'mrhba, Lin!',rz:'欢迎你，Lin！'},{t:'ana mn ssin',r:'mzyan... walakin smitek?',rz:'好的……那你叫什么？'},{t:'labas',r:'labas... walakin smitek?',rz:'挺好……那你的名字呢？'}]},
+  {npc:'mnin ntuma?',zh:'你们是哪里人？',ch:[{t:'ana mn ssin',ok:1,r:'ssin! mrhba bikum!',rz:'中国！欢迎你们！'},{t:'ana mn lbhar',r:'mn lbhar?! hhh, wash ntuma hut?',rz:'从海里来？哈哈，你们是鱼吗？'},{t:'ana mn lmatar',r:'mn lmatar... walakin mnin?',rz:'从机场来……但你们是哪国人？'}]},
+  {npc:'hadu walidik?',zh:'这两位是你父母吗？',ch:[{t:'iyeh, mmi w bba',ok:1,r:'mrhba bihum!',rz:'也欢迎他们！'},{t:'la, khuya w khti',r:'khuya w khti?! kbar shwiya!',rz:'你哥哥姐姐？看着年纪大了点吧！'}]},
+  {q:'你说的 mmi 是谁？',ch:[{t:'我妈妈',ok:1},{t:'我爸爸'},{t:'我的姐妹'}]},
+  {npc:'safi, wslna. bslama!',zh:'好了，到了。再见！',ch:[{t:'bslama, shukran!',ok:1},{t:'shnu smitek?',r:'qult lik: Brahim! bslama!',rz:'我说过啦：Brahim！再见！'}]}
+ ]}},
+{id:'num',lang:'ary',color:'#c2571a',title:'数字和钱',desc:'1 到 10、一百、迪拉姆',
+ tips:['“二”在 Darija 里是 <b>juj</b>，不是标准阿拉伯语的 ithnan。','价钱常用“里亚尔”（ryal）报价，1 迪拉姆 = 20 里亚尔，听不明白就请对方写下来。','<b>Drhm</b> 是迪拉姆，复数 <b>drahm</b>。'],
+ words:[
+ {id:'n1',lat:'wahed',sc:'واحد',zh:'一',en:'one',pic:'1',alt:['wahd','wa7ed']},
+ {id:'n2',lat:'juj',sc:'جوج',zh:'二',en:'two',pic:'2',alt:['jouj','zuj']},
+ {id:'n3',lat:'tlata',sc:'تلاتة',zh:'三',en:'three',pic:'3'},
+ {id:'n4',lat:'rb3a',sc:'ربعة',zh:'四',en:'four',pic:'4',alt:['rba','rbe3a','arba']},
+ {id:'n5',lat:'khmsa',sc:'خمسة',zh:'五',en:'five',pic:'5',alt:['khamsa']},
+ {id:'n6',lat:'stta',sc:'ستة',zh:'六',en:'six',pic:'6',alt:['sta','setta']},
+ {id:'n7',lat:'sb3a',sc:'سبعة',zh:'七',en:'seven',pic:'7',alt:['sba','sab3a','seb3a']},
+ {id:'n8',lat:'tmnya',sc:'تمنية',zh:'八',en:'eight',pic:'8',alt:['tmenya','tmanya']},
+ {id:'n9',lat:'ts3a',sc:'تسعة',zh:'九',en:'nine',pic:'9',alt:['tse3a','tes3a','tsa']},
+ {id:'n10',lat:'3shra',sc:'عشرة',zh:'十',en:'ten',pic:'10',alt:['ashra','3ashra']},
+ {id:'miya',lat:'miya',sc:'مية',zh:'一百',en:'hundred',pic:'100',alt:['mia','mya']},
+ {id:'drhm',lat:'drhm',sc:'درهم',zh:'迪拉姆（钱）',en:'dirham',pic:'💰',alt:['dirham','derham']}
+ ],
+ phrases:[
+ {zh:'十迪拉姆',lat:'3shra drahm',sc:'عشرة دراهم'},
+ {zh:'一百迪拉姆',lat:'miya drhm',sc:'مية درهم'}
+ ],
+ story:{title:'付车费',who:'Brahim',role:'司机',ava:'#c2571a',scene:'出租车到了民宿门口，该付车费了。',steps:[
+  {npc:'wslna! 3shra drahm.',q:'司机要多少钱？',ch:[{t:'10 迪拉姆',ok:1},{t:'3 迪拉姆'},{t:'100 迪拉姆'}]},
+  {ask:'你把钱递过去，说：',ch:[{t:'shukran!',ok:1,r:'bla jmil! bslama!',rz:'不客气！再见！'},{t:'bshhal?',r:'qult lik: 3shra drahm!',rz:'我说过了：10 迪拉姆！'},{t:'ghali bzzaf!',r:'ghali? hada taman dyal taksi!',rz:'贵？出租车就这个价！'}]},
+  {q:'“tlata” 是几？',ch:[{t:'3',ok:1},{t:'30'},{t:'13'}]},
+  {q:'“juj drahm” 是多少钱？',ch:[{t:'2 迪拉姆',ok:1},{t:'7 迪拉姆'},{t:'200 迪拉姆'}]}
+ ]}},
+{id:'food',lang:'ary',color:'#b8323f',title:'吃吃喝喝',desc:'薄荷茶、塔吉锅、点菜、结账',
+ tips:['<b>Atay</b> 是加了大量糖的薄荷茶，想少糖说 <b>shwiya d sukkar</b>，不要糖说 <b>bla sukkar</b>。','<b>Bghit</b>（我想要）+ 东西 + <b>afak</b>，就能点任何东西。','周五中午家家吃 <b>ksksu</b>（古斯古斯）。'],
+ words:[
+ {id:'atay',lat:'atay',sc:'أتاي',zh:'（薄荷）茶',en:'tea',pic:'🍵'},
+ {id:'qhwa',lat:'qhwa',sc:'قهوة',zh:'咖啡',en:'coffee',pic:'☕',alt:['qahwa','kahwa']},
+ {id:'lma',lat:'lma',sc:'الما',zh:'水',en:'water',pic:'💧',alt:['elma']},
+ {id:'khobz',lat:'khobz',sc:'خبز',zh:'面包',en:'bread',pic:'🍞',alt:['khubz','lkhobz']},
+ {id:'tajin',lat:'tajin',sc:'طاجين',zh:'塔吉锅',en:'tagine',pic:'🍲',alt:['tajine','ttajin']},
+ {id:'ksksu',lat:'ksksu',sc:'كسكسو',zh:'古斯古斯',en:'couscous',pic:'🍛',alt:['kesksu','couscous','kuskus']},
+ {id:'djaj',lat:'djaj',sc:'دجاج',zh:'鸡肉',en:'chicken',pic:'🍗',alt:['djej']},
+ {id:'hut',lat:'lhut',sc:'الحوت',zh:'鱼',en:'fish',pic:'🐟',alt:['hut','l7ut','lhout']},
+ {id:'sukkar',lat:'sukkar',sc:'سكر',zh:'糖',en:'sugar',pic:'🍬',alt:['skkar','sokkar']},
+ {id:'bla',lat:'bla',sc:'بلا',zh:'不加 / 没有',en:'without'},
+ {id:'bghit',lat:'bghit',sc:'بغيت',zh:'我想要',en:'I want',alt:['bgheet']},
+ {id:'bnin',lat:'bnin',sc:'بنين',zh:'好吃',en:'delicious',pic:'😋',alt:['bnine']},
+ {id:'lhsab',lat:'lhsab',sc:'الحساب',zh:'账单',en:'the bill',pic:'🧾',alt:['l7sab','lhisab']}
+ ],
+ phrases:[
+ {zh:'我想要不加糖的茶',lat:'bghit atay bla sukkar',sc:'بغيت أتاي بلا سكر'},
+ {zh:'请结账',lat:'lhsab afak',sc:'الحساب عافاك'},
+ {zh:'请给我水',lat:'bghit lma afak',sc:'بغيت الما عافاك'},
+ {zh:'塔吉锅很好吃',lat:'tajin bnin bzzaf',sc:'الطاجين بنين بزاف'}
+ ],
+ story:{title:'海边咖啡馆',who:'Karim',role:'服务员',ava:'#b8323f',scene:'冲完浪，你走进海边的咖啡馆。',steps:[
+  {npc:'mrhba! shnu bghiti?',zh:'欢迎！你想要点什么？',ch:[{t:'bghit atay afak',ok:1,r:'wakha!',rz:'好嘞！'},{t:'bghit lmatar',r:'lmatar?! hna qhwa, mashi lmatar!',rz:'机场？！这里是咖啡馆，不是机场！'},{t:'bslama',r:'bslama? mazal ma shrbti walu!',rz:'再见？你还什么都没喝呢！'}]},
+  {npc:'b sukkar?',zh:'加糖吗？',ch:[{t:'la, bla sukkar',ok:1,r:'wakha, bla sukkar.',rz:'好的，不加糖。'},{t:'iyeh, shwiya',ok:1,r:'wakha, shwiya d sukkar.',rz:'好的，少放点糖。'},{t:'bzzaf drhm',r:'drhm? f atay? la!',rz:'迪拉姆？放进茶里？不行！'}]},
+  {npc:'atay bnin?',zh:'茶好喝吗？',ch:[{t:'iyeh, bnin bzzaf!',ok:1,r:'lhamdulillah!',rz:'太好了！'},{t:'ana mn ssin',r:'mzyan... walakin atay?',rz:'好的……那茶呢？'}]},
+  {ask:'喝完了，你想结账：',ch:[{t:'lhsab afak',ok:1,r:'wakha, 3shra drahm.',rz:'好的，10 迪拉姆。'},{t:'khobz afak',r:'khobz? daba?',rz:'面包？现在？'},{t:'lma afak',r:'lma? wakha... walakin lhsab?',rz:'水？好吧……那还结账吗？'}]},
+  {q:'Karim 说结账要多少钱？',ch:[{t:'10 迪拉姆',ok:1},{t:'5 迪拉姆'},{t:'100 迪拉姆'}]}
+ ]}},
+{id:'shop',lang:'ary',color:'#a0611b',title:'集市讲价',desc:'多少钱、太贵、便宜一点',
+ tips:['讲价是集市里的正常社交，笑着说就不会冒犯。','先问 <b>bshhal hada?</b>，再说 <b>ghali bzzaf</b>，最后 <b>nqqes shwiya afak</b>。','不想买就微笑着说 <b>la shukran</b>，然后继续往前走。'],
+ words:[
+ {id:'bshhal',lat:'bshhal?',sc:'بشحال؟',zh:'多少钱？',en:'how much?',pic:'🏷️',alt:['bchhal','bsh7al','bshal']},
+ {id:'hada',lat:'hada',sc:'هادا',zh:'这个',en:'this',pic:'👉',alt:['hadi']},
+ {id:'ghali',lat:'ghali',sc:'غالي',zh:'贵',en:'expensive',pic:'💎'},
+ {id:'rkhis',lat:'rkhis',sc:'رخيص',zh:'便宜',en:'cheap',alt:['rkhiss']},
+ {id:'nqqes',lat:'nqqes',sc:'نقص',zh:'减（价）',en:'lower (the price)',pic:'📉',alt:['nqes','naqes','n9es']},
+ {id:'mabghitsh',lat:'ma bghitsh',sc:'ما بغيتش',zh:'我不要',en:"I don't want",alt:['mabghitsh','ma bghitch']},
+ {id:'lashukran',lat:'la shukran',sc:'لا شكرا',zh:'不用了，谢谢',en:'no thanks',alt:['la choukran']},
+ {id:'zwin',lat:'zwin',sc:'زوين',zh:'漂亮、好看',en:'pretty, nice',pic:'✨',alt:['zwine']}
+ ],
+ phrases:[
+ {zh:'这个多少钱？',lat:'bshhal hada?',sc:'بشحال هادا؟'},
+ {zh:'太贵了',lat:'ghali bzzaf',sc:'غالي بزاف'},
+ {zh:'请便宜一点',lat:'nqqes shwiya afak',sc:'نقص شوية عافاك'},
+ {zh:'不用了谢谢，我不要',lat:'la shukran, ma bghitsh',sc:'لا شكرا، ما بغيتش'}
+ ],
+ story:{title:'Souk El Had 讲价',who:'Ali',role:'摊主',ava:'#a0611b',scene:'你在阿加迪尔的 Souk El Had 集市看中了一盏铜灯。',steps:[
+  {ask:'你指着灯，想问价钱：',ch:[{t:'bshhal hada?',ok:1,r:'hada? miya drhm.',rz:'这个？100 迪拉姆。'},{t:'fin hada?',r:'hna! hada hna!',rz:'这儿！它就在这儿！'},{t:'shukran',r:'shukran? mazal ma shritih!',rz:'谢谢？你还没买呢！'}]},
+  {npc:'miya drhm. zwin bzzaf!',zh:'100 迪拉姆，很漂亮吧！',ch:[{t:'ghali bzzaf!',ok:1,r:'ghali? la, hada mzyan bzzaf...',rz:'贵？哪有，这个做工很好的……'},{t:'wakha',r:'safi, miya!',rz:'成交，100！（你一分钱价都没讲……）'},{t:'rkhis!',r:'rkhis? zid ana!',rz:'便宜？那我再涨点！'}]},
+  {ask:'请他便宜一点：',ch:[{t:'nqqes shwiya afak',ok:1,r:'wakha... khmsin drhm.',rz:'好吧……50 迪拉姆。'},{t:'ma fhemtsh',r:'MIYA. DRHM.',rz:'一、百、迪、拉、姆。'},{t:'bzzaf afak',r:'bzzaf? bghiti juj?',rz:'很多？你要两个？'}]},
+  {q:'Ali 现在要多少钱？（khmsin = 五十）',ch:[{t:'50 迪拉姆',ok:1},{t:'5 迪拉姆'},{t:'100 迪拉姆'}]},
+  {ask:'你决定：',ch:[{t:'wakha, shukran!',ok:1,r:'mbrouk 3lik!',rz:'恭喜你买到啦！'},{t:'la shukran, ma bghitsh',ok:1,r:'wakha... bslama!',rz:'好吧……再见！'}]}
+ ]}},
+{id:'go',lang:'ary',color:'#1b7a43',title:'问路出行',desc:'在哪里、左右、远近、打车',
+ tips:['问路公式：<b>fin</b> + 地点？例如 fin lbhar? 海在哪里？','上出租车先确认价格或让司机打表（compteur）。','<b>Daba</b>（现在）在摩洛哥有时只是“等会儿”的意思。'],
+ words:[
+ {id:'fin',lat:'fin?',sc:'فين؟',zh:'在哪里？',en:'where?',pic:'❓',alt:['fine']},
+ {id:'lbhar',lat:'lbhar',sc:'البحر',zh:'海',en:'the sea',pic:'🏖️',alt:['lb7ar','lbahr']},
+ {id:'lmatar',lat:'lmatar',sc:'المطار',zh:'机场',en:'the airport',pic:'✈️',alt:['matar','lmataar']},
+ {id:'taksi',lat:'taksi',sc:'طاكسي',zh:'出租车',en:'taxi',pic:'🚕',alt:['taxi']},
+ {id:'limen',lat:'limen',sc:'ليمن',zh:'右边',en:'right',pic:'➡️',alt:['limn']},
+ {id:'lisser',lat:'lisser',sc:'ليسر',zh:'左边',en:'left',pic:'⬅️',alt:['lisr','liser']},
+ {id:'nishan',lat:'nishan',sc:'نيشان',zh:'直走',en:'straight',pic:'⬆️',alt:['nichan']},
+ {id:'sir',lat:'sir',sc:'سير',zh:'走 / 去',en:'go',pic:'🚶'},
+ {id:'qrib',lat:'qrib',sc:'قريب',zh:'近',en:'near',alt:['krib']},
+ {id:'b3id',lat:'b3id',sc:'بعيد',zh:'远',en:'far',alt:['bid','ba3id','b3eed']},
+ {id:'hna',lat:'hna',sc:'هنا',zh:'这里',en:'here',pic:'📍',alt:['hena']},
+ {id:'wqef',lat:'wqef',sc:'وقف',zh:'停下',en:'stop',pic:'🛑',alt:['wqf','w9ef']},
+ {id:'daba',lat:'daba',sc:'دابا',zh:'现在',en:'now',pic:'⏰'},
+ {id:'ghedda',lat:'ghedda',sc:'غدا',zh:'明天',en:'tomorrow',pic:'📅',alt:['ghda','ghdda']}
+ ],
+ phrases:[
+ {zh:'海在哪里？',lat:'fin lbhar?',sc:'فين البحر؟'},
+ {zh:'请在这里停',lat:'wqef hna afak',sc:'وقف هنا عافاك'},
+ {zh:'一直往前走',lat:'sir nishan',sc:'سير نيشان'},
+ {zh:'机场远吗？',lat:'lmatar b3id?',sc:'المطار بعيد؟'}
+ ],
+ story:{title:'打车去海滩',who:'Said',role:'司机',ava:'#1b7a43',scene:'你想从 Taghazout 打车去旁边的另一片海滩。',steps:[
+  {npc:'salam! fin?',zh:'你好！去哪儿？',ch:[{t:'lbhar afak',ok:1,r:'wakha, yallah!',rz:'好嘞，走吧！'},{t:'daba',r:'daba... walakin fin?',rz:'现在……但是去哪儿？'},{t:'hna',r:'hna? ntuma hna!',rz:'这里？你们就在这里啊！'}]},
+  {ask:'你想知道远不远：',ch:[{t:'b3id?',ok:1,r:'la, qrib.',rz:'不远，很近。'},{t:'kbir?',r:'kbir? lbhar? iyeh, kbir bzzaf!',rz:'大？海吗？对啊，大得很！'}]},
+  {npc:'limen wla lisser?',q:'司机问 limen wla lisser，是什么意思？',ch:[{t:'往右还是往左？',ok:1},{t:'远还是近？'},{t:'今天还是明天？'}]},
+  {ask:'到了，你想让司机停车：',ch:[{t:'wqef hna afak',ok:1,r:'wakha!',rz:'好的！'},{t:'sir limen',r:'limen? lbhar hna!',rz:'往右？海就在这儿啊！'},{t:'ghedda',r:'ghedda?!',rz:'明天？！'}]}
+ ]}},
+{id:'sea',lang:'ary',color:'#1d6fa8',title:'海边冲浪',desc:'浪、太阳、冷热、大小',
+ tips:['冲浪课上教练常喊 <b>daba!</b>（就是现在！）让你起身。','冬天海水凉，<b>lberd</b>（冷）这个词会很常用。','<b>Kayn</b> = 有：kayn lmuja? 有浪吗？'],
+ words:[
+ {id:'lmuja',lat:'lmuja',sc:'الموجة',zh:'浪',en:'the wave',pic:'🌊',alt:['muja','lmouja']},
+ {id:'shems',lat:'shshems',sc:'الشمس',zh:'太阳',en:'the sun',pic:'☀️',alt:['shems','chems','sshems']},
+ {id:'rmla',lat:'rrmla',sc:'الرملة',zh:'沙子',en:'sand',pic:'🏜️',alt:['rmla','rmel']},
+ {id:'lberd',lat:'lberd',sc:'البرد',zh:'冷 / 寒冷',en:'cold',pic:'🥶',alt:['berd','lbrd']},
+ {id:'skhun',lat:'skhun',sc:'سخون',zh:'热的',en:'hot',pic:'🔥',alt:['skhoun','sxun']},
+ {id:'lyum',lat:'lyum',sc:'اليوم',zh:'今天',en:'today',alt:['lyoum','lyom']},
+ {id:'kbir',lat:'kbir',sc:'كبير',zh:'大',en:'big',pic:'🐘',note:'修饰阴性名词时变成 kbira'},
+ {id:'sghir',lat:'sghir',sc:'صغير',zh:'小',en:'small',pic:'🐜',alt:['sgher','sghira']},
+ {id:'kayn',lat:'kayn',sc:'كاين',zh:'有',en:'there is',alt:['kayen','kain']}
+ ],
+ phrases:[
+ {zh:'今天浪很大',lat:'lmuja kbira lyum',sc:'الموجة كبيرة اليوم'},
+ {zh:'海很美',lat:'lbhar zwin bzzaf',sc:'البحر زوين بزاف'},
+ {zh:'天很冷',lat:'kayn lberd',sc:'كاين البرد'}
+ ],
+ story:{title:'第一节冲浪课',who:'Omar',role:'冲浪教练',ava:'#1d6fa8',scene:'第一节冲浪课，教练 Omar 在沙滩上带你热身。',steps:[
+  {npc:'kayn lmuja lyum!',q:'Omar 说了什么？',ch:[{t:'今天有浪！',ok:1},{t:'今天很冷！'},{t:'海在那边！'}]},
+  {npc:'lberd?',zh:'冷吗？',ch:[{t:'iyeh, shwiya',ok:1,r:'daba tsskhn!',rz:'一会儿就暖和了！'},{t:'la, mzyan',ok:1,r:'mzyan!',rz:'很好！'},{t:'rrmla',r:'rrmla? ...lberd, iyeh wla la?',rz:'沙子？……我是问你冷不冷！'}]},
+  {npc:'shuf lmuja... DABA!',q:'Omar 喊 daba! 你该什么时候站起来？',ch:[{t:'现在',ok:1},{t:'明天'},{t:'等浪走了'}]},
+  {npc:'mzyan bzzaf!',zh:'非常好！',ch:[{t:'shukran!',ok:1,r:'bla jmil!',rz:'不客气！'},{t:'ghali bzzaf',r:'ghali? lmuja fabor!',rz:'贵？浪是免费的！'}]}
+ ]}},
+{id:'shi',lang:'shi',color:'#8a6a12',title:'塔谢尔希特语彩蛋',desc:'Taghazout 本地柏柏尔语',
+ tips:['这是苏斯地区（阿加迪尔、Taghazout、塔鲁丹特）柏柏尔人的母语。','<b>Azul</b> 全国柏柏尔人都认得，最安全。','原文一栏是提非纳文（Tifinagh），路牌和政府建筑上常能看到。'],
+ words:[
+ {id:'azul',lat:'azul',sc:'ⴰⵣⵓⵍ',zh:'你好',en:'hello',pic:'👋'},
+ {id:'tanmirt',lat:'tanmirt',sc:'ⵜⴰⵏⵎⵉⵔⵜ',zh:'谢谢',en:'thank you',pic:'🙏'},
+ {id:'manzakin',lat:'manzakin?',sc:'ⵎⴰⵏⵣⴰⴽⵉⵏ',zh:'你好吗？',en:'how are you?',alt:['manzakine','manza kin']},
+ {id:'shilabas',lat:'labas',sc:'ⵍⴰⴱⴰⵙ',zh:'很好',en:'fine',note:'和 Darija 一样'},
+ {id:'ih',lat:'ih',sc:'ⵉⵀ',zh:'是',en:'yes',pic:'👍'},
+ {id:'uhu',lat:'uhu',sc:'ⵓⵀⵓ',zh:'不',en:'no',pic:'🙅',alt:['ouhou']},
+ {id:'aman',lat:'aman',sc:'ⴰⵎⴰⵏ',zh:'水',en:'water',pic:'💧'},
+ {id:'aghrum',lat:'aghrum',sc:'ⴰⵖⵔⵓⵎ',zh:'面包',en:'bread',pic:'🍞',alt:['aghroum']},
+ {id:'tifawin',lat:'tifawin',sc:'ⵜⵉⴼⴰⵡⵉⵏ',zh:'早上好',en:'good morning',pic:'🌅',note:'字面意思是“光”'},
+ {id:'argaz',lat:'argaz',sc:'ⴰⵔⴳⴰⵣ',zh:'男人',en:'man',pic:'👨'},
+ {id:'tamghart',lat:'tamghart',sc:'ⵜⴰⵎⵖⴰⵔⵜ',zh:'女人',en:'woman',pic:'👩'},
+ {id:'tamazirt',lat:'tamazirt',sc:'ⵜⴰⵎⴰⵣⵉⵔⵜ',zh:'家乡 / 村子',en:'homeland, village',pic:'🏡'}
+ ],
+ phrases:[
+ {zh:'你好，你好吗？',lat:'azul, manzakin?',sc:'ⴰⵣⵓⵍ, ⵎⴰⵏⵣⴰⴽⵉⵏ'},
+ {zh:'很好，谢谢',lat:'labas, tanmirt',sc:'ⵍⴰⴱⴰⵙ, ⵜⴰⵏⵎⵉⵔⵜ'}
+ ],
+ story:{title:'阿甘油合作社',who:'Fadma',role:'合作社的老奶奶',ava:'#8a6a12',scene:'你走进一家由本地妇女经营的阿甘油合作社。',steps:[
+  {npc:'azul!',zh:'你好！',ch:[{t:'azul!',ok:1,r:'azul, azul!',rz:'你好你好！'},{t:'uhu',r:'...uhu?',rz:'……不？'}]},
+  {npc:'manzakin?',zh:'你好吗？',ch:[{t:'labas, tanmirt',ok:1,r:'labas!',rz:'很好！'},{t:'aman',r:'aman? ha aman!',rz:'水？给你水！'}]},
+  {npc:'atay?',zh:'喝茶吗？',ch:[{t:'ih, tanmirt!',ok:1,r:'（她笑着给你倒了一杯茶）',rz:'在摩洛哥，主人请喝茶最好接受。'},{t:'uhu',r:'（她有点失望，但还是笑了笑）',rz:'在摩洛哥，主人请喝茶最好接受。'}]},
+  {q:'tanmirt 是什么意思？',ch:[{t:'谢谢',ok:1},{t:'你好'},{t:'水'}]}
+ ]}}
+,
+{id:'pron',part:2,lang:'ary',color:'#4b3fc0',title:'我们、他们、有和没有',desc:'人称代词、我有 / 我没有、我的',
+ tips:['人称：ana 我 · nta / nti 你 · huwa 他 · hiya 她 · 7na 我们 · ntuma 你们 · huma 他们。','<b>7na</b> 里的 7 代表 ح 音，摩洛哥人在网上就这样写，用来和 hna（这里）区分。','“有”= 3nd + 人称：<b>3ndi</b> 我有、<b>3ndek</b> 你有、3ndu 他有。否定：<b>ma 3ndish</b> 我没有。','“……的”用 dyal：<b>dyali</b> 我的、dyalek 你的：hada dyali 这是我的。'],
+ words:[
+ {id:'huwa',lat:'huwa',sc:'هو',zh:'他',en:'he',pic:'👨‍🦱',alt:['howa']},
+ {id:'hiya',lat:'hiya',sc:'هي',zh:'她',en:'she',pic:'👩‍🦱',alt:['hia']},
+ {id:'7na',lat:'7na',sc:'حنا',zh:'我们',en:'we',alt:['hna','ehna']},
+ {id:'ntuma',lat:'ntuma',sc:'نتوما',zh:'你们',en:'you (pl.)',alt:['ntoma']},
+ {id:'huma',lat:'huma',sc:'هوما',zh:'他们',en:'they',alt:['homa']},
+ {id:'3ndi',lat:'3ndi',sc:'عندي',zh:'我有',en:'I have',alt:['andi','3andi']},
+ {id:'3ndek',lat:'3ndek',sc:'عندك',zh:'你有',en:'you have',alt:['andek','3andek']},
+ {id:'ma3ndish',lat:'ma 3ndish',sc:'ما عنديش',zh:'我没有',en:"I don't have",alt:['ma andish','ma3ndish']},
+ {id:'dyali',lat:'dyali',sc:'ديالي',zh:'我的',en:'mine',alt:['diali']},
+ {id:'flus',lat:'lflus',sc:'الفلوس',zh:'钱',en:'money',pic:'💵',alt:['flus','lfloss']},
+ {id:'makaynsh',lat:'makaynsh',sc:'ماكاينش',zh:'没有（不存在）',en:"there isn't",alt:['ma kaynsh','makainch']}
+ ],
+ phrases:[
+ {zh:'我有两个兄弟',lat:'3ndi juj d khuti',sc:'عندي جوج د خوتي'},
+ {zh:'我没有钱',lat:'ma 3ndish lflus',sc:'ما عنديش الفلوس'},
+ {zh:'这是我的',lat:'hada dyali',sc:'هادا ديالي'}
+ ],
+ story:{title:'海滩上找到的包',who:'Youssef',role:'救生员',ava:'#4b3fc0',scene:'你在海滩上发现背包不见了，救生员 Youssef 拿着一个包走过来。',steps:[
+  {npc:'had ssak dyalek?',zh:'这个包是你的吗？',ch:[{t:'iyeh, dyali!',ok:1,r:'hak!',rz:'给你！'},{t:'la, 3ndi juj',r:'juj? ana 3ndi ghir wahed!',rz:'两个？我这儿只有一个！'},{t:'huwa',r:'huwa? shkun?',rz:'他？谁啊？'}]},
+  {npc:'shnu kayn fih?',zh:'里面有什么？',ch:[{t:'kayn lma w lflus',ok:1,r:'iyeh, sahh.',rz:'对，没错。'},{t:'3ndi khuya',r:'khuk f ssak?! hhh',rz:'你兄弟在包里？！哈哈'},{t:'makaynsh',r:'makaynsh walu? la, kayn!',rz:'什么都没有？不对，有东西啊！'}]},
+  {npc:'hadak rrajel huwa lli jab ssak.',q:'是谁把包送来的？',ch:[{t:'那个男人',ok:1},{t:'那个女人'},{t:'你妈妈'}]},
+  {ask:'你想谢谢他们：',ch:[{t:'shukran bzzaf l-kum!',ok:1,r:'bla jmil, mrhba!',rz:'不客气，欢迎！'},{t:'huma dyali',r:'...?',rz:'（他们一脸疑惑：“他们是我的”？）'}]}
+ ]}},
+{id:'ques',part:2,lang:'ary',color:'#0a7d78',title:'问问题',desc:'什么、谁、什么时候、怎么、为什么',
+ tips:['问句词放句首：<b>shnu</b> 什么 · <b>shkun</b> 谁 · <b>fin</b> 哪里 · <b>imta</b> 什么时候 · <b>kifash</b> 怎么 · <b>3lash</b> 为什么 · <b>shhal</b> 多少 · <b>mnin</b> 从哪里 · <b>ashmen</b> 哪一个。','是非问句在句首加 <b>wash</b>：wash kayn lma? 有水吗？','问价钱用 bshhal，问数量用 shhal。'],
+ words:[
+ {id:'shnu',lat:'shnu',sc:'شنو',zh:'什么',en:'what',alt:['chno','shno']},
+ {id:'shkun',lat:'shkun',sc:'شكون',zh:'谁',en:'who',alt:['chkoun','shkoun']},
+ {id:'imta',lat:'imta',sc:'إمتى',zh:'什么时候',en:'when',pic:'🗓️',alt:['emta','imta2']},
+ {id:'kifash',lat:'kifash',sc:'كيفاش',zh:'怎么',en:'how',alt:['kifach']},
+ {id:'3lash',lat:'3lash',sc:'علاش',zh:'为什么',en:'why',alt:['alash','3lach']},
+ {id:'wash',lat:'wash',sc:'واش',zh:'吗（是非问句开头）',en:'(yes/no question)',alt:['wach']},
+ {id:'shhal',lat:'shhal',sc:'شحال',zh:'多少（数量）',en:'how many',alt:['ch7al','shal']},
+ {id:'mnin',lat:'mnin',sc:'منين',zh:'从哪里',en:'from where',alt:['mnine']},
+ {id:'ashmen',lat:'ashmen',sc:'أشمن',zh:'哪一个',en:'which',alt:['achmen']}
+ ],
+ phrases:[
+ {zh:'去海边怎么走？',lat:'kifash nmshi l-lbhar?',sc:'كيفاش نمشي للبحر؟'},
+ {zh:'这是谁？',lat:'shkun hada?',sc:'شكون هادا؟'},
+ {zh:'为什么贵？',lat:'3lash ghali?',sc:'علاش غالي؟'},
+ {zh:'长途车什么时候开？',lat:'imta lkar?',sc:'إمتى الكار؟'}
+ ],
+ story:{title:'汽车站问讯',who:'Khalid',role:'车站售票员',ava:'#0a7d78',scene:'12 月 28 日一早，你在阿加迪尔汽车站，想坐车去塔鲁丹特。',steps:[
+  {npc:'salam, shnu bghiti?',zh:'你好，你需要什么？',ch:[{t:'imta lkar l Taroudant?',ok:1,r:'f ssa3a tmnya.',rz:'八点。'},{t:'shkun nta?',r:'ana lli kanbi3 lbiyyat... shnu bghiti?',rz:'我是卖票的……你要什么？'},{t:'3lash?',r:'3lash ash?',rz:'为什么什么？'}]},
+  {npc:'f ssa3a tmnya.',q:'车几点开？',ch:[{t:'8 点',ok:1},{t:'2 点'},{t:'10 点'}]},
+  {ask:'你想问票价：',ch:[{t:'bshhal lbiyya?',ok:1,r:'khmsin drhm.',rz:'50 迪拉姆。'},{t:'kifash lbiyya?',r:'kifash? b lflus!',rz:'怎么样？用钱买呀！'},{t:'mnin lbiyya?',r:'mn 3ndi!',rz:'从我这儿买呀！'}]},
+  {q:'mnin 是什么意思？',ch:[{t:'从哪里',ok:1},{t:'去哪里'},{t:'为什么'}]}
+ ]}},
+{id:'pres',part:2,lang:'ary',color:'#9b2f6f',title:'现在时：我在做',desc:'kan- 动词：吃、喝、去、说、住',
+ tips:['现在时 = ka + 人称前缀 + 动词：<b>kan</b>akul 我吃 · <b>kat</b>akul 你吃 / 她吃 · <b>kay</b>akul 他吃。','复数在词尾加 -u：kanaklu 我们吃 · kataklu 你们吃 · kayaklu 他们吃。','否定把动词夹在 ma … sh 中间：<b>ma kanakulsh</b> 我不吃、<b>ma kan3refsh</b> 我不知道。','<b>kanbghi</b> 是“我喜欢 / 爱”，<b>bghit</b> 是“我想要”。'],
+ words:[
+ {id:'kanakul',lat:'kanakul',sc:'كناكل',zh:'我吃',en:'I eat',pic:'🍽️',alt:['kanakoul','kanakel']},
+ {id:'kanshrb',lat:'kanshrb',sc:'كنشرب',zh:'我喝',en:'I drink',pic:'🥤',alt:['kanchreb','kanshreb']},
+ {id:'kanmshi',lat:'kanmshi',sc:'كنمشي',zh:'我去 / 我走',en:'I go',alt:['kanmchi']},
+ {id:'kanshuf',lat:'kanshuf',sc:'كنشوف',zh:'我看',en:'I see, look',pic:'👀',alt:['kanchouf','kanshof']},
+ {id:'kanhder',lat:'kanhder',sc:'كنهضر',zh:'我说（话）',en:'I speak',pic:'🗣️',alt:['kan7der','kanhdr']},
+ {id:'kan3ref',lat:'kan3ref',sc:'كنعرف',zh:'我知道',en:'I know',alt:['kanaref','kan3rf']},
+ {id:'kansken',lat:'kansken',sc:'كنسكن',zh:'我住',en:'I live',pic:'🏠',alt:['kanskn']},
+ {id:'kankhdem',lat:'kankhdem',sc:'كنخدم',zh:'我工作',en:'I work',pic:'💼',alt:['kankhdm']},
+ {id:'kanqra',lat:'kanqra',sc:'كنقرا',zh:'我学习 / 读书',en:'I study',pic:'📚',alt:['kan9ra','kankra']},
+ {id:'kanbghi',lat:'kanbghi',sc:'كنبغي',zh:'我喜欢 / 爱',en:'I like, love',pic:'❤️'},
+ {id:'kulnhar',lat:'kul nhar',sc:'كل نهار',zh:'每天',en:'every day',alt:['koul nhar']}
+ ],
+ phrases:[
+ {zh:'我会说一点 Darija',lat:'kanhder shwiya d ddarija',sc:'كنهضر شوية د الدارجة'},
+ {zh:'我不知道',lat:'ma kan3refsh',sc:'ما كنعرفش'},
+ {zh:'我住在中国',lat:'kansken f ssin',sc:'كنسكن فالصين'},
+ {zh:'我每天喝茶',lat:'kanshrb atay kul nhar',sc:'كنشرب أتاي كل نهار'}
+ ],
+ story:{title:'和房东聊天',who:'Hassan',role:'房东',ava:'#9b2f6f',scene:'晚饭后，房东 Hassan 请你喝茶聊天。',steps:[
+  {npc:'kathder ddarija?',zh:'你会说 Darija 吗？',ch:[{t:'iyeh, kanhder shwiya',ok:1,r:'mzyan bzzaf!',rz:'非常好！'},{t:'kanakul shwiya',r:'katakul?! hhh, la, ddarija!',rz:'你在吃？哈哈，我问的是 Darija！'}]},
+  {npc:'fin katsken?',zh:'你住在哪里？',ch:[{t:'kansken f ssin',ok:1,r:'ssin b3ida bzzaf!',rz:'中国好远啊！'},{t:'kansken f lbhar',r:'f lbhar?! hhh',rz:'住在海里？哈哈'},{t:'ma kan3refsh',r:'ma kat3refsh fin katsken?!',rz:'你不知道自己住哪？！'}]},
+  {npc:'katkhdem wla katqra?',zh:'你工作还是在上学？',ch:[{t:'kanqra',ok:1,r:'mzyan!',rz:'很好！'},{t:'kankhdem',ok:1,r:'mzyan!',rz:'很好！'},{t:'kanshrb',r:'katshrb? shnu?',rz:'你在喝？喝什么？'}]},
+  {q:'kanbghi atay 是什么意思？',ch:[{t:'我喜欢茶',ok:1},{t:'我想要茶'},{t:'我在喝茶'}]}
+ ]}},
+{id:'past',part:2,lang:'ary',color:'#b5541c',title:'过去时：我做了',desc:'去了、来了、吃了、看到了、昨天',
+ tips:['过去时：词根 + <b>-t</b> = 我：mshit 我去了、klit 我吃了；+ <b>-ti</b> = 你：mshiti；他 = 原形：msha；她 + -at：mshat；我们 + -na：mshina。','否定同样用 ma … sh：<b>ma mshitsh</b> 我没去、<b>ma klitsh</b> 我没吃。','<b>lbareh</b>（昨天）可以放句首：lbareh shft lmuja kbira 昨天我看到大浪。'],
+ words:[
+ {id:'mshit',lat:'mshit',sc:'مشيت',zh:'我去了',en:'I went',alt:['mchit']},
+ {id:'jit',lat:'jit',sc:'جيت',zh:'我来了',en:'I came',alt:['jeet']},
+ {id:'klit',lat:'klit',sc:'كليت',zh:'我吃了',en:'I ate',alt:['kleet']},
+ {id:'shrbt',lat:'shrbt',sc:'شربت',zh:'我喝了',en:'I drank',alt:['chrbt','shrebt']},
+ {id:'shft',lat:'shft',sc:'شفت',zh:'我看到了',en:'I saw',alt:['chft','shoft']},
+ {id:'drt',lat:'drt',sc:'درت',zh:'我做了',en:'I did',alt:['dert']},
+ {id:'wselt',lat:'wselt',sc:'وصلت',zh:'我到了',en:'I arrived',pic:'🛬',alt:['wslt','wsalt']},
+ {id:'lbareh',lat:'lbareh',sc:'البارح',zh:'昨天',en:'yesterday',alt:['lbare7','lbarh']},
+ {id:'qbel',lat:'qbel',sc:'قبل',zh:'以前 / 之前',en:'before',alt:['9bel','kbel']},
+ {id:'mnb3d',lat:'mn b3d',sc:'من بعد',zh:'之后 / 后来',en:'after, later',alt:['mn ba3d','menbaad']}
+ ],
+ phrases:[
+ {zh:'昨天我去了海边',lat:'lbareh mshit l-lbhar',sc:'البارح مشيت للبحر'},
+ {zh:'我从中国来',lat:'jit mn ssin',sc:'جيت من الصين'},
+ {zh:'我昨天到的',lat:'wselt lbareh',sc:'وصلت البارح'},
+ {zh:'我没吃',lat:'ma klitsh',sc:'ما كليتش'}
+ ],
+ story:{title:'冲浪课第二天',who:'Omar',role:'冲浪教练',ava:'#b5541c',scene:'第二节冲浪课前，教练 Omar 问你昨天去哪儿玩了。',steps:[
+  {npc:'shnu drti lbareh?',zh:'你昨天干什么了？',ch:[{t:'mshit l Agadir',ok:1,r:'zwin! shnu shfti?',rz:'不错！看到什么了？'},{t:'ghadi nmshi',r:'ghadi? la, lbareh!',rz:'将来？不，我问的是昨天！'},{t:'kanmshi',r:'daba? la, lbareh!',rz:'现在？不，问的是昨天！'}]},
+  {npc:'shnu shfti?',zh:'你看到了什么？',ch:[{t:'shft ssuq',ok:1,r:'ssuq dyal lhed? mzyan!',rz:'周日集市？不错！'},{t:'shrbt lma',r:'...w shnu shfti?',rz:'……那你看到了什么？'}]},
+  {npc:'klti lhut f lmarina?',zh:'你在码头吃鱼了吗？',ch:[{t:'iyeh, klit lhut bnin',ok:1,r:'lhut dyal Agadir mzyan bzzaf!',rz:'阿加迪尔的鱼特别好！'},{t:'la, ma klitsh',ok:1,r:'khassek tjerrbu!',rz:'你得尝尝！'},{t:'kanakul lhut',r:'daba? la, lbareh!',rz:'现在？我问的是昨天！'}]},
+  {q:'wselt 是什么意思？',ch:[{t:'我到了',ok:1},{t:'我走了'},{t:'我吃了'}]}
+ ]}},
+{id:'fut',part:2,lang:'ary',color:'#2b6f3e',title:'将来时和星期',desc:'我要去、星期一到星期日、但愿',
+ tips:['将来时 = <b>ghadi</b> + 动词（不带 ka-）：ghadi nmshi 我要去、ghadi tmshi 你要去、ghadi ymshi 他要去。','<b>inshallah</b> 在摩洛哥用得极多，意思是“但愿 / 到时候看”，不一定等于答应。','星期都以 nhar（日子）开头：nhar ljem3a = 星期五。'],
+ words:[
+ {id:'ghadi',lat:'ghadi',sc:'غادي',zh:'将要（将来时）',en:'going to',alt:['ghadie']},
+ {id:'d1',lat:'nhar ltnin',sc:'نهار التنين',zh:'星期一',en:'Monday',alt:['nhar letnin']},
+ {id:'d2',lat:'nhar ttlat',sc:'نهار التلات',zh:'星期二',en:'Tuesday',alt:['nhar tlat']},
+ {id:'d3',lat:'nhar larb3',sc:'نهار الربع',zh:'星期三',en:'Wednesday',alt:['nhar larba']},
+ {id:'d4',lat:'nhar lkhmis',sc:'نهار الخميس',zh:'星期四',en:'Thursday',alt:['nhar lkhmiss']},
+ {id:'d5',lat:'nhar ljem3a',sc:'نهار الجمعة',zh:'星期五',en:'Friday',alt:['nhar jem3a','nhar ljm3a']},
+ {id:'d6',lat:'nhar ssebt',sc:'نهار السبت',zh:'星期六',en:'Saturday',alt:['nhar sebt']},
+ {id:'d7',lat:'nhar lhed',sc:'نهار الحد',zh:'星期日',en:'Sunday',alt:['nhar l7ed','nhar lhad']},
+ {id:'simana',lat:'ssimana jjaya',sc:'السيمانة الجاية',zh:'下周',en:'next week',alt:['simana jaya']},
+ {id:'insh',lat:'inshallah',sc:'إن شاء الله',zh:'但愿（如果真主愿意）',en:'God willing',alt:['inchallah','insha allah']}
+ ],
+ phrases:[
+ {zh:'我星期二要出发',lat:'ghadi nsafer nhar ttlat',sc:'غادي نسافر نهار التلات'},
+ {zh:'星期五我们要吃古斯古斯',lat:'nhar ljem3a ghadi naklu ksksu',sc:'نهار الجمعة غادي ناكلو الكسكسو'},
+ {zh:'明天我要去海边',lat:'ghedda ghadi nmshi l-lbhar',sc:'غدا غادي نمشي للبحر'},
+ {zh:'明天见，但愿',lat:'nshufek ghedda, inshallah',sc:'نشوفك غدا، إن شاء الله'}
+ ],
+ story:{title:'和房东聊行程',who:'Hassan',role:'房东',ava:'#2b6f3e',scene:'Hassan 问你们这几天的安排。（你们 12 月 29 日星期二离开。）',steps:[
+  {npc:'imta ghadi tsafer?',zh:'你什么时候走？',ch:[{t:'nhar ttlat, inshallah',ok:1,r:'dghya bzzaf!',rz:'这么快！'},{t:'lbareh',r:'lbareh? mazal hna!',rz:'昨天？你还在这儿呢！'},{t:'kanmshi',r:'...imta?',rz:'……什么时候？'}]},
+  {npc:'w ghedda, shnu ghadi dir?',zh:'那明天你要做什么？',ch:[{t:'ghadi nmshi l Taroudant',ok:1,r:'zwina bzzaf, sir!',rz:'那里很美，去吧！'},{t:'mshit l Taroudant',r:'mshiti? walakin ana kansewwel 3la ghedda!',rz:'你去过了？可我问的是明天！'}]},
+  {q:'nhar ljem3a 是星期几？',ch:[{t:'星期五',ok:1},{t:'星期日'},{t:'星期一'}]},
+  {npc:'nhar ljem3a kayn ksksu f ddar. mrhba bikum!',zh:'星期五家里有古斯古斯，欢迎你们来！',ch:[{t:'shukran bzzaf, inshallah!',ok:1,r:'mrhba!',rz:'欢迎！'},{t:'ma kanakulsh',r:'ma katakulsh ksksu?!',rz:'你不吃古斯古斯？！'}]}
+ ]}},
+{id:'time',part:2,lang:'ary',color:'#6a4a1a',title:'几点了',desc:'说时间、早上下午晚上、总是有时',
+ tips:['说几点：<b>ssa3a</b> + 数字：ssa3a khmsa 五点；“一点”说 ssa3a wahda。','半点加 <b>w nss</b>，一刻加 <b>w rb3</b>：ssa3a juj w nss 两点半。','差一刻用 ghir rb3：ssa3a tlata ghir rb3 = 2:45。'],
+ words:[
+ {id:'shhalssa3a',lat:'shhal f ssa3a?',sc:'شحال فالساعة؟',zh:'现在几点？',en:'what time is it?',pic:'🕐',alt:['ch7al f sa3a','shhal fssa3a']},
+ {id:'ssa3a',lat:'ssa3a',sc:'الساعة',zh:'点钟 / 钟头',en:'hour, o’clock',alt:['sa3a','ssaa']},
+ {id:'wnss',lat:'w nss',sc:'و نص',zh:'（几点）半',en:'and a half',alt:['onss','w nos']},
+ {id:'wrb3',lat:'w rb3',sc:'و ربع',zh:'（几点）一刻',en:'and a quarter',alt:['orb3','w rba']},
+ {id:'l3shiya',lat:'l3shiya',sc:'العشية',zh:'下午 / 傍晚',en:'afternoon',pic:'🌇',alt:['l3chiya','lashiya']},
+ {id:'lil',lat:'lil',sc:'الليل',zh:'夜里',en:'night',pic:'🌃',alt:['llil']},
+ {id:'dima',lat:'dima',sc:'ديما',zh:'总是',en:'always',alt:['dima2']},
+ {id:'mrra',lat:'mrra mrra',sc:'مرة مرة',zh:'有时候',en:'sometimes',alt:['mra mra']},
+ {id:'bekri',lat:'bekri',sc:'بكري',zh:'早（早早地）',en:'early',pic:'⏰',alt:['bakri']}
+ ],
+ phrases:[
+ {zh:'两点半',lat:'ssa3a juj w nss',sc:'الساعة جوج و نص'},
+ {zh:'三点见',lat:'nshufek f ssa3a tlata',sc:'نشوفك فالساعة تلاتة'},
+ {zh:'我起得很早',lat:'kannud bekri',sc:'كنوض بكري'}
+ ],
+ story:{title:'约冲浪时间',who:'Omar',role:'冲浪教练',ava:'#6a4a1a',scene:'Omar 要和你约明天冲浪课的时间。',steps:[
+  {npc:'ghedda, f ssa3a sb3a?',q:'Omar 约你明天几点？',ch:[{t:'7 点',ok:1},{t:'2 点'},{t:'9 点'}]},
+  {npc:'bekri bzzaf? walakin mzyan l-lmuja.',zh:'太早了？不过对浪来说正好。',ch:[{t:'wakha, f ssa3a sb3a',ok:1,r:'safi, nshufek ghedda!',rz:'好，明天见！'},{t:'f lil',r:'f lil?! la la!',rz:'晚上？不行不行！'},{t:'dima',r:'dima? ghir ghedda!',rz:'总是？就明天一次！'}]},
+  {ask:'你想问现在几点：',ch:[{t:'shhal f ssa3a?',ok:1,r:'ssa3a khmsa w nss.',rz:'五点半。'},{t:'bshhal?',r:'bshhal? ma kanbi3sh ssa3a!',rz:'多少钱？我又不卖表！'}]},
+  {q:'khmsa w nss 是几点？',ch:[{t:'5:30',ok:1},{t:'5:15'},{t:'4:30'}]}
+ ]}},
+{id:'need',part:2,lang:'ary',color:'#7a2e2e',title:'需要、能、喜欢',desc:'我需要、我能、我喜欢、请再说一遍',
+ tips:['<b>khass</b> + 人称 = 需要：khassni 我需要、khassek 你需要、khassu 他需要。','<b>nqder</b> 我能，否定 ma nqdersh；后面接动词：nqder nkhelles? 我能付钱吗？','<b>kay3jebni</b> 字面是“它让我喜欢”。东西是阴性就用 kat3jebni：lmakla kat3jebni 我喜欢这饭菜。','听不懂时最有用的一句：<b>3awed afak, bshwiya!</b>'],
+ words:[
+ {id:'khassni',lat:'khassni',sc:'خاصني',zh:'我需要',en:'I need',alt:['khasni','5asni']},
+ {id:'khassek',lat:'khassek',sc:'خاصك',zh:'你需要',en:'you need',alt:['khasek']},
+ {id:'nqder',lat:'nqder',sc:'نقدر',zh:'我能',en:'I can',alt:['n9der','nkder']},
+ {id:'manqdersh',lat:'ma nqdersh',sc:'ما نقدرش',zh:'我不能',en:"I can't",alt:['ma n9dersh','manqdrsh']},
+ {id:'kay3jebni',lat:'kay3jebni',sc:'كيعجبني',zh:'我喜欢（它）',en:'I like it',alt:['kay3jbni','kayajbni']},
+ {id:'makay3',lat:'ma kay3jebnish',sc:'ما كيعجبنيش',zh:'我不喜欢（它）',en:"I don't like it",alt:['ma kay3jbnish']},
+ {id:'3awed',lat:'3awed',sc:'عاود',zh:'再说一遍 / 重复',en:'repeat',pic:'🔁',alt:['awed','3awd']},
+ {id:'bshwiya',lat:'bshwiya',sc:'بشوية',zh:'慢慢地',en:'slowly',pic:'🐢',alt:['bchwiya']},
+ {id:'nkhelles',lat:'nkhelles',sc:'نخلص',zh:'我付钱',en:'I pay',alt:['nkhalas','nkhlles']},
+ {id:'lkarta',lat:'lkarta',sc:'الكارطة',zh:'银行卡',en:'bank card',pic:'💳',alt:['karta']}
+ ],
+ phrases:[
+ {zh:'请再说一遍，慢一点',lat:'3awed afak, bshwiya',sc:'عاود عافاك، بشوية'},
+ {zh:'可以刷卡吗？',lat:'nqder nkhelles b lkarta?',sc:'نقدر نخلص بالكارطة؟'},
+ {zh:'我需要一辆出租车',lat:'khassni taksi',sc:'خاصني طاكسي'},
+ {zh:'我喜欢这个饭菜',lat:'had lmakla kat3jebni',sc:'هاد الماكلة كتعجبني'}
+ ],
+ story:{title:'餐馆结账',who:'Aicha',role:'收银员',ava:'#7a2e2e',scene:'在阿加迪尔的餐馆吃完饭，你去前台结账。',steps:[
+  {npc:'khmsa w 3shrin w mitayn ryal...',zh:'（她用“里亚尔”报价，说得飞快）',ch:[{t:'3awed afak, bshwiya',ok:1,r:'smh liya! khmsa w 3shrin drhm.',rz:'不好意思！25 迪拉姆。'},{t:'kay3jebni',r:'...?',rz:'（她一脸疑惑）'},{t:'khassni',r:'khassek shnu?',rz:'你需要什么？'}]},
+  {ask:'你想刷卡：',ch:[{t:'nqder nkhelles b lkarta?',ok:1,r:'smh liya, ghir lflus.',rz:'不好意思，只收现金。'},{t:'3ndi lkarta',r:'mzyan... walakin ghir lflus!',rz:'好啊……但我们只收现金！'}]},
+  {q:'ghir lflus 是什么意思？',ch:[{t:'只收现金',ok:1},{t:'不要钱'},{t:'钱不够'}]},
+  {npc:'lmakla 3jbatek?',zh:'饭菜合你胃口吗？',ch:[{t:'iyeh, 3jbatni bzzaf!',ok:1,r:'lhamdulillah!',rz:'太好了！'},{t:'ma nqdersh',r:'ma tqdersh? 3lash?',rz:'你不能？为什么？'}]}
+ ]}},
+{id:'feel',part:2,lang:'ary',color:'#2c5d8f',title:'感觉和天气',desc:'累、饿、渴、高兴、下雨、刮风',
+ tips:['形容词跟着人的性别变，女生加 -a：3iyan → 3iyana、frhan → frhana；复数加 -in：ji3anin。','说天气常用 <b>ljaw</b>：ljaw zwin 天气好、ljaw bared 天气冷。','<b>kayna shta</b> 在下雨（shta 是阴性，所以用 kayna）。'],
+ words:[
+ {id:'frhan',lat:'frhan',sc:'فرحان',zh:'高兴',en:'happy',pic:'😄',note:'女生说 frhana',alt:['fr7an','farhan']},
+ {id:'3iyan',lat:'3iyan',sc:'عيان',zh:'累',en:'tired',pic:'😩',note:'女生说 3iyana',alt:['3yan','ayan']},
+ {id:'ji3an',lat:'ji3an',sc:'جيعان',zh:'饿',en:'hungry',pic:'🤤',note:'女生说 ji3ana',alt:['jiaan','ji3ane']},
+ {id:'3tshan',lat:'3tshan',sc:'عطشان',zh:'渴',en:'thirsty',note:'女生说 3tshana',alt:['3atchan','atshan']},
+ {id:'mrid',lat:'mrid',sc:'مريض',zh:'生病',en:'sick',pic:'🤒',note:'女生说 mrida',alt:['mreed']},
+ {id:'ljaw',lat:'ljaw',sc:'الجو',zh:'天气',en:'the weather',pic:'🌤️',alt:['jaw','ljow']},
+ {id:'shta',lat:'shta',sc:'الشتا',zh:'雨',en:'rain',pic:'🌧️',alt:['chta','shshta']},
+ {id:'rrih',lat:'rrih',sc:'الريح',zh:'风',en:'wind',pic:'🌬️',alt:['ri7','rih']},
+ {id:'bared',lat:'bared',sc:'بارد',zh:'冷的（东西）',en:'cold',pic:'🧊',alt:['bard']}
+ ],
+ phrases:[
+ {zh:'我很累',lat:'ana 3iyan bzzaf',sc:'أنا عيان بزاف'},
+ {zh:'今天天气很好',lat:'ljaw zwin lyum',sc:'الجو زوين اليوم'},
+ {zh:'我饿了，我想吃东西',lat:'ana ji3an, bghit nakul',sc:'أنا جيعان، بغيت ناكل'},
+ {zh:'在下雨',lat:'kayna shta',sc:'كاينة الشتا'}
+ ],
+ story:{title:'下雨天',who:'Hassan',role:'房东',ava:'#2c5d8f',scene:'今天下雨，冲浪课取消了，你们待在民宿里。',steps:[
+  {npc:'kayna shta lyum...',q:'Hassan 说今天天气怎么样？',ch:[{t:'在下雨',ok:1},{t:'很热'},{t:'风很大'}]},
+  {npc:'labas 3likum?',zh:'你们还好吗？',ch:[{t:'labas, walakin ana 3iyan shwiya',ok:1,r:'rtah shwiya f ddar.',rz:'在家歇会儿吧。'},{t:'ljaw',r:'ljaw? kayna shta!',rz:'天气？在下雨啊！'}]},
+  {npc:'ntuma ji3anin?',zh:'你们饿了吗？',ch:[{t:'iyeh, ji3anin bzzaf!',ok:1,r:'daba nwjjed lkum tajin!',rz:'我这就给你们做塔吉锅！'},{t:'ana mrid',r:'mrid?! bghiti tbib?',rz:'生病了？要看医生吗？'}]},
+  {q:'frhan 是什么意思？',ch:[{t:'高兴',ok:1},{t:'累'},{t:'饿'}]}
+ ]}},
+{id:'stay',part:2,lang:'ary',color:'#53616f',title:'住宿',desc:'房间、钥匙、淋浴、早餐、Wi-Fi',
+ tips:['Wi-Fi 密码通常说 <b>lcode dyal lwifi</b>。','<b>ma khddamsh</b>（坏了、不工作）几乎可以说任何东西：ddosh ma khddamsh 淋浴坏了。','<b>msdud</b> 关着的 / 堵住的，<b>mhlul</b> 开着的：lhanut msdud 店关门了。'],
+ words:[
+ {id:'lbit',lat:'lbit',sc:'البيت',zh:'房间',en:'room',pic:'🛏️',alt:['bit']},
+ {id:'ssarut',lat:'ssarut',sc:'الساروت',zh:'钥匙',en:'key',pic:'🔑',alt:['sarut','sarout']},
+ {id:'ddosh',lat:'ddosh',sc:'الدوش',zh:'淋浴',en:'shower',pic:'🚿',alt:['dosh','douch']},
+ {id:'lftur',lat:'lftur',sc:'الفطور',zh:'早餐',en:'breakfast',pic:'🥐',alt:['ftour','lftour']},
+ {id:'lwifi',lat:'lwifi',sc:'الويفي',zh:'无线网',en:'Wi-Fi',pic:'📶',alt:['wifi']},
+ {id:'lcode',lat:'lcode',sc:'الكود',zh:'密码',en:'code, password',alt:['code','lkod']},
+ {id:'khddam',lat:'khddam',sc:'خدام',zh:'能用 / 在运转',en:'working',alt:['khdam']},
+ {id:'msdud',lat:'msdud',sc:'مسدود',zh:'关着的',en:'closed',pic:'🚫',alt:['msdoud']},
+ {id:'mhlul',lat:'mhlul',sc:'محلول',zh:'开着的',en:'open',alt:['m7lul','mhloul']}
+ ],
+ phrases:[
+ {zh:'没有热水',lat:'makaynsh lma skhun',sc:'ماكاينش الما سخون'},
+ {zh:'早餐几点？',lat:'imta lftur?',sc:'إمتى الفطور؟'},
+ {zh:'Wi-Fi 不能用',lat:'lwifi ma khddamsh',sc:'الويفي ما خدامش'},
+ {zh:'我的钥匙在哪？',lat:'fin ssarut dyali?',sc:'فين الساروت ديالي؟'}
+ ],
+ story:{title:'公寓入住',who:'Rachid',role:'公寓房东',ava:'#53616f',scene:'12 月 24 日傍晚，你们到了 Taghazout 的公寓。',steps:[
+  {npc:'hada huwa ssarut dyal lbit.',q:'Rachid 给了你什么？',ch:[{t:'房间钥匙',ok:1},{t:'早餐'},{t:'Wi-Fi 密码'}]},
+  {ask:'你想问 Wi-Fi 密码：',ch:[{t:'shnu huwa lcode dyal lwifi?',ok:1,r:'lcode mktub hna.',rz:'密码写在这儿。'},{t:'lwifi msdud',r:'msdud? la, khddam!',rz:'关着？没有，能用啊！'},{t:'ana 3tshan',r:'3tshan? hak lma!',rz:'渴了？给你水！'}]},
+  {narr:'第二天早上，淋浴没有热水。',ask:'你给 Rachid 发语音：',ch:[{t:'makaynsh lma skhun',ok:1,r:'smh liya, daba nshufu.',rz:'抱歉，我马上去看看。'},{t:'lftur bnin',r:'...shukran?',rz:'……谢谢？'}]},
+  {q:'imta lftur 是什么意思？',ch:[{t:'早餐几点？',ok:1},{t:'早餐在哪？'},{t:'早餐多少钱？'}]}
+ ]}},
+{id:'color',part:2,lang:'ary',color:'#8a3d8a',title:'颜色和逛街',desc:'颜色、另一个、只是看看、买',
+ tips:['<b>ghir kanshuf, shukran</b>（我只是看看，谢谢）是逛集市的护身符。','颜色修饰阴性名词时要变形：hmer → hamra、zreq → zerqa、khder → khedra、sfer → sefra、byed → bida、khel → kehla。','<b>wahed khor</b> 另一个（阳性），<b>wahda khra</b> 另一个（阴性）。'],
+ words:[
+ {id:'byed',lat:'byed',sc:'بيض',zh:'白色',en:'white',pic:'⚪',alt:['byad','abyad']},
+ {id:'khel',lat:'khel',sc:'كحل',zh:'黑色',en:'black',pic:'⚫',alt:['k7el','khal']},
+ {id:'hmer',lat:'hmer',sc:'حمر',zh:'红色',en:'red',pic:'🔴',alt:['7mer','hmar']},
+ {id:'khder',lat:'khder',sc:'خضر',zh:'绿色',en:'green',pic:'🟢',alt:['khdar']},
+ {id:'zreq',lat:'zreq',sc:'زرق',zh:'蓝色',en:'blue',pic:'🔵',alt:['zre9','zraq']},
+ {id:'sfer',lat:'sfer',sc:'صفر',zh:'黄色',en:'yellow',pic:'🟡',alt:['sfar']},
+ {id:'khor',lat:'khor',sc:'خور',zh:'另一个',en:'another',alt:['akhor']},
+ {id:'zerbiya',lat:'zerbiya',sc:'زربية',zh:'地毯',en:'carpet',pic:'🧶',alt:['zarbiya','zrbiya']},
+ {id:'nshri',lat:'nshri',sc:'نشري',zh:'（我）买',en:'(I) buy',pic:'🛍️',alt:['nchri']},
+ {id:'ghir',lat:'ghir',sc:'غير',zh:'只是 / 只有',en:'only, just',alt:['ghi']}
+ ],
+ phrases:[
+ {zh:'我想要另一个',lat:'bghit wahed khor',sc:'بغيت واحد خور'},
+ {zh:'有红色的吗？',lat:'wash kayn hmer?',sc:'واش كاين حمر؟'},
+ {zh:'我只是看看，谢谢',lat:'ghir kanshuf, shukran',sc:'غير كنشوف، شكرا'},
+ {zh:'我想买一块地毯',lat:'bghit nshri zerbiya',sc:'بغيت نشري زربية'}
+ ],
+ story:{title:'地毯店',who:'Mustapha',role:'地毯店老板',ava:'#8a3d8a',scene:'在塔鲁丹特的老城，你被热情地请进一家地毯店。',steps:[
+  {npc:'mrhba! bghiti zerbiya?',zh:'欢迎！想买地毯吗？',ch:[{t:'ghir kanshuf, shukran',ok:1,r:'mrhba, shuf b rahtek.',rz:'欢迎，慢慢看。'},{t:'bghit wahed khor',r:'khor? mazal ma shfti walu!',rz:'另一个？你还什么都没看呢！'}]},
+  {npc:'hadi zerqa, zwina bzzaf.',q:'这块地毯是什么颜色？',ch:[{t:'蓝色',ok:1},{t:'红色'},{t:'黄色'}]},
+  {ask:'你想要红色的：',ch:[{t:'wash kayna hamra?',ok:1,r:'iyeh, hadi hamra.',rz:'有，这块是红的。'},{t:'bghit zreq',r:'zreq? hadi zerqa!',rz:'蓝的？这块就是蓝的呀！'}]},
+  {ask:'最后你决定：',ch:[{t:'ghali bzzaf, la shukran',ok:1,r:'tsenna! nnqqes lik!',rz:'等等！我给你便宜点！（老板追了出来）'},{t:'bghit nshri hadi',ok:1,r:'mbrouk 3lik!',rz:'恭喜你买到啦！'}]}
+ ]}},
+{id:'chat',part:2,lang:'ary',color:'#1f4e79',title:'聊得更深',desc:'年龄、整十数字、第一次来、学习和工作',
+ tips:['说年龄用“有”：<b>3ndi 3shrin 3am</b> = 我 20 岁（字面：我有 20 年）。','整十：3shrin 20 · tlatin 30 · rb3in 40 · khmsin 50 · settin 60。','<b>hadi awel mrra</b> 这是第一次：本地人听到通常会热情地给你推荐地方。'],
+ words:[
+ {id:'3am',lat:'3am',sc:'عام',zh:'年 / 岁',en:'year',alt:['am','3aam']},
+ {id:'t20',lat:'3shrin',sc:'عشرين',zh:'二十',en:'twenty',pic:'20',alt:['3chrin','ashrin']},
+ {id:'t30',lat:'tlatin',sc:'تلاتين',zh:'三十',en:'thirty',pic:'30',alt:['tlatine']},
+ {id:'t40',lat:'rb3in',sc:'ربعين',zh:'四十',en:'forty',pic:'40',alt:['rbein','arb3in']},
+ {id:'t50',lat:'khmsin',sc:'خمسين',zh:'五十',en:'fifty',pic:'50',alt:['khamsin']},
+ {id:'awel',lat:'awel mrra',sc:'أول مرة',zh:'第一次',en:'first time',alt:['awal mra','awel mra']},
+ {id:'lmghrib',lat:'lmghrib',sc:'المغرب',zh:'摩洛哥',en:'Morocco',pic:'🇲🇦',alt:['lmaghrib','maghrib']},
+ {id:'ljami3a',lat:'ljami3a',sc:'الجامعة',zh:'大学',en:'university',pic:'🎓',alt:['ljamia','jami3a']},
+ {id:'khdma',lat:'lkhdma',sc:'الخدمة',zh:'工作',en:'work, job',alt:['khdma']},
+ {id:'l3aila',lat:'l3a2ila',sc:'العائلة',zh:'家人 / 家庭',en:'family',pic:'👨‍👩‍👧',alt:['l3aila','laaila']}
+ ],
+ phrases:[
+ {zh:'这是我第一次来摩洛哥',lat:'hadi awel mrra f lmghrib',sc:'هادي أول مرة فالمغرب'},
+ {zh:'我二十岁',lat:'3ndi 3shrin 3am',sc:'عندي عشرين عام'},
+ {zh:'我在读大学',lat:'kanqra f ljami3a',sc:'كنقرا فالجامعة'},
+ {zh:'我很喜欢摩洛哥',lat:'kay3jebni lmghrib bzzaf',sc:'كيعجبني المغرب بزاف'}
+ ],
+ story:{title:'告别晚餐',who:'Hassan',role:'房东',ava:'#1f4e79',scene:'离开前一晚，Hassan 一家请你们吃晚饭。',steps:[
+  {npc:'hadi awel mrra f lmghrib?',zh:'这是你第一次来摩洛哥吗？',ch:[{t:'iyeh, awel mrra',ok:1,r:'w kay3jbek lmghrib?',rz:'那你喜欢摩洛哥吗？'},{t:'3ndi 3shrin 3am',r:'mzyan... walakin lmghrib?',rz:'好的……那摩洛哥呢？'}]},
+  {npc:'w kay3jbek lmghrib?',zh:'喜欢摩洛哥吗？',ch:[{t:'iyeh, kay3jebni bzzaf!',ok:1,r:'lhamdulillah!',rz:'太好了！'},{t:'ma nqdersh',r:'...3lash?',rz:'……为什么？'}]},
+  {npc:'katqra wla katkhdem?',zh:'你在上学还是工作？',ch:[{t:'kanqra f ljami3a',ok:1,r:'mzyan, lah ywfqek!',rz:'很好，祝你顺利！'},{t:'kankhdem',ok:1,r:'mzyan, lah y3awnek!',rz:'很好，祝你一切顺利！'},{t:'kanakul f ljami3a',r:'hhh, w katqra tta?',rz:'哈哈，那你也在那儿上课吗？'}]},
+  {q:'“ghadi nsafer ghedda” 是什么意思？',ch:[{t:'我明天要出发',ok:1},{t:'我昨天到的'},{t:'我每天旅行'}]},
+  {npc:'bslama, w rje3 l-lmghrib!',zh:'再见，以后再来摩洛哥！',ch:[{t:'inshallah, shukran 3la kulshi!',ok:1,r:'bla jmil, mrhba bik dima!',rz:'不客气，随时欢迎你！'},{t:'lbareh jit',r:'...iyeh, w daba ghadi tmshi!',rz:'……对，你现在要走了！'}]}
+ ]}}
+
+];
+
+const W={};U.forEach(u=>u.words.forEach(w=>{w.u=u;W[w.id]=w}));
+const ALL=Object.values(W);
+const NODES=[{k:'n1',name:'新词 1'},{k:'n2',name:'新词 2'},{k:'prac',name:'练习'},{k:'story',name:'情景对话'},{k:'chest',name:'宝箱'},{k:'boss',name:'单元挑战'}];
+const LS=[];U.forEach(u=>NODES.forEach(n=>LS.push({u,k:n.k,name:n.name,key:u.id+'-'+n.k})));
+
+/* ===================== 状态 ===================== */
+const KEY='darija-daily-v1',REGEN=20*60*1000;
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+const base=()=>({xp:0,day:'',dayXp:0,goal:30,streak:0,last:'',hearts:5,hts:Date.now(),done:{},w:{},sound:true,speakOn:true,tapSpeak:true,qd:{day:'',story:0,combo:0,speak:0,rev:0},claimed:{}});
+function migrate(s){ /* 旧版：unit-0/1/2 → n1/n2/prac */
+  const m={'0':'n1','1':'n2','2':'prac'};
+  Object.keys(s.done||{}).forEach(k=>{const p=k.split('-');if(p.length===2&&m[p[1]]){s.done[p[0]+'-'+m[p[1]]]=s.done[k];delete s.done[k]}});
+  return s;
+}
+let S=base();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S=migrate(Object.assign(base(),d))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const hot=window.claude?.hot;
+if(hot){try{hot.snapshot(()=>S);hot.ready?.(d=>{if(d&&d.xp>S.xp){S=migrate(Object.assign(base(),d));save();renderAll()}})}catch(e){}}
+
+function tick(){
+  if(S.day!==today()){S.day=today();S.dayXp=0}
+  if(S.qd.day!==today())S.qd={day:today(),story:0,combo:0,speak:0,rev:0};
+  if(S.hearts>=5){S.hts=Date.now();return}
+  const n=Math.floor((Date.now()-S.hts)/REGEN);
+  if(n>0){S.hearts=Math.min(5,S.hearts+n);S.hts+=n*REGEN;if(S.hearts>=5)S.hts=Date.now()}
+}
+const curStreak=()=>(S.last===today()||S.last===yday())?S.streak:0;
+const lvlOf=x=>Math.floor(Math.sqrt(x/25))+1;
+const lvlXp=l=>25*(l-1)*(l-1);
+
+/* ===================== 平台能力（麦克风、朗读、AI 点评） ===================== */
+const CAP={dict:null,tts:null,sample:null};
+(async()=>{try{const c=window.claude;if(!c?.use)return;
+  c.use('dictation').then(d=>{CAP.dict=d;if(d){d.onPartial(x=>MIC.onPartial(x.text));d.onFinal(x=>MIC.onFinal(x.text));d.onState(x=>MIC.onState(x.state,x.reason))}}).catch(()=>{});
+  c.use('tts').then(t=>{CAP.tts=t}).catch(()=>{});
+  c.use('sample').then(s=>{CAP.sample=s}).catch(()=>{});
+}catch(e){}})();
+
+/* ===================== 工具 ===================== */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const scClass=w=>w.u.lang==='shi'?'tf':'ar';
+const strip=s=>s.replace(/[?,!.]/g,'').trim();
+function norm(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[^a-z0-9]/g,'').replace(/ou/g,'u').replace(/ch/g,'sh').replace(/ee/g,'i')
+   .replace(/y/g,'i').replace(/e/g,'').replace(/(.)\1+/g,'$1');
+}
+const arNorm=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0621-\u064A]/g,'');
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const sim=(a,b)=>(!a||!b)?0:1-lev(a,b)/Math.max(a.length,b.length);
+function judgeType(input,w){
+  const x=norm(input);if(!x)return 0;
+  const forms=[w.lat,...(w.alt||[])].map(norm);
+  if(forms.includes(x))return 2;
+  if(forms.some(f=>f.length>=4&&lev(f,x)<=1))return 1;
+  return 0;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2600)}
+
+let actx=null;
+function beep(kind){
+  if(!S.sound)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const notes={ok:[660,880],no:[220,180],win:[523,659,784,1047],tap:[520]}[kind];
+    notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=kind==='no'?'sawtooth':'triangle';o.frequency.value=f;
+      const t=actx.currentTime+i*.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==='no'?.07:.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+      o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)})}catch(e){}
+}
+function arVoice(){try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}}
+function canSpeak(lang){return lang==='ary'&&(!!CAP.tts||!!arVoice())}
+function speak(text,lang){
+  if(lang!=='ary')return;
+  if(CAP.tts){CAP.tts.speak(text,{language:'ar',rate:.85}).catch(()=>{});return}
+  const v=arVoice();
+  if(!v){toast('这台设备没有阿拉伯语语音');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}
+}
+/* 点选时朗读：找出 Darija 文本对应的阿拉伯字母写法 */
+function scOf(t){
+  const n=norm(t);
+  for(const u of U){if(u.lang!=='ary')continue;
+    const p=u.phrases.find(p=>norm(p.lat)===n);if(p)return p.sc;
+    const w=u.words.find(w=>norm(w.lat)===n);if(w)return w.sc}
+  return null;
+}
+const sayAttr=sc=>sc?` data-say="${esc(sc)}"`:'';
+const SPK='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MICI='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const POT=(m,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><use href="#${m}"/></svg>`;
+
+/* ===================== 首页 ===================== */
+function firstOpen(){return LS.findIndex(l=>!S.done[l.key])}
+const ICON={
+ story:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-5 4zM20 8h0a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2v-1h6a4 4 0 0 0 4-4z"/></svg>',
+ chest:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 10V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2zM3 11h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm7 1v3h4v-3z"/></svg>',
+ boss:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h14v3a5 5 0 0 1-4 4.9V14h2v3H7v-3h2v-2.1A5 5 0 0 1 5 7zM2 5h2v2a2 2 0 0 1-2-2zm18 0h2a2 2 0 0 1-2 2zM8 18h8v2H8z"/></svg>'
+};
+function renderPath(){
+  const cur=firstOpen();let i=0;
+  const OFF=[0,-62,-80,-30,40,72];
+  const p2i=LS.findIndex(l=>l.u.part===2),p2lock=cur!==-1&&cur<p2i;let prevPart=0;
+  $('pathWrap').innerHTML=U.map(u=>{
+    const part=u.part||1;let hd='';
+    if(part!==prevPart){prevPart=part;hd=part===1?`<div class="parthead"><b>第一部分 · A1 入门</b><span>旅行必备：打招呼、点餐、讲价、问路、打车</span></div>`:`<div class="parthead"><b>第二部分 · 迈向 A2</b><span>说过去和将来、提问题、表达需要和感受、聊自己的生活</span>${p2lock?`<button class="big" data-jump>跳级测试：通过就直接解锁第二部分</button><span>大约 20 题，会扣红心；红心用完就算没通过，可以再来。</span>`:''}</div>`}
+    const nodes=NODES.map((n,k)=>{
+      const idx=i++,l=LS[idx],done=S.done[l.key]||0,lock=cur!==-1&&idx>cur;
+      const cls='node'+(n.k==='story'?' story':'')+(n.k==='chest'?' chest':'')+(lock?' lock':'')+(idx===cur?' cur':'');
+      const label=ICON[n.k]||(n.k==='prac'?'✦':k+1);
+      return `<div class="nwrap" style="transform:translateX(${OFF[k]}px)">${idx===cur?'<span class="startbub">开始</span>':''}
+        <button class="${cls}" style="background:${u.color}" data-l="${idx}" ${lock?'aria-disabled="true"':''} aria-label="${esc(u.title+' · '+n.name)}${lock?'（未解锁）':''}">${label}${done&&n.k!=='chest'?`<span class="cr">×${done}</span>`:''}</button>
+        <span class="nlabel">${n.name}</span></div>`}).join('');
+    const won=S.done[u.id+'-boss'];
+    return hd+`<div class="unit"><div class="ubar" style="background:${u.color}"><div><h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div><button class="tip" data-tip="${u.id}">${u.part===2?'语法':'小贴士'}</button></div><div class="path">${nodes}</div>${won?`<div class="trophy">${POT('potjoy',34)}本单元已通关</div>`:''}</div>`;
+  }).join('');
+}
+const SAYS=['每天 10 分钟，比一次学 2 小时有用。','说错没关系，摩洛哥人会很高兴你在努力。','到了 Taghazout，先对房东说一句 <b>azul</b>。','集市讲价三连：<b>bshhal hada? · ghali bzzaf · nqqes shwiya afak</b>','听不懂时说 <b>ma fhemtsh</b>，对方会慢下来。','情景对话里选错了也没关系，看看对方怎么回你，挺好玩的。'];
+function quests(){
+  tick();const q=S.qd,x=S.day===today()?S.dayXp:0;
+  return [
+    {id:'goal',t:`获得 ${S.goal} 经验值`,v:x,n:S.goal},
+    {id:'story',t:'完成 1 个情景对话',v:q.story,n:1},
+    {id:'combo',t:'在一课里连对 8 题',v:q.combo,n:8},
+    S.speakOn?{id:'speak',t:'完成 3 道口语题',v:q.speak,n:3}:{id:'rev',t:'做 1 次复习',v:q.rev,n:1}
+  ];
+}
+function sideHTML(){
+  const x=S.day===today()?S.dayXp:0,l=lvlOf(S.xp),a=lvlXp(l),b=lvlXp(l+1);
+  const qs=quests();
+  return `<div class="card"><h3>每日任务</h3>${qs.map(q=>{const d=q.v>=q.n;return `<div class="quest"><span class="qi${d?' ok':''}">${d?'✓':Math.min(q.v,q.n)+'/'+q.n}</span><p>${q.t}</p><div class="bar"><i style="width:${Math.min(100,q.v/q.n*100)}%"></i></div></div>`}).join('')}
+     <p class="muted" style="margin:4px 0 0">${qs.every(q=>q.v>=q.n)?'今天的任务全部完成！Bzzaf mzyan!':'全部完成可以拿到额外 20 经验值。'}</p></div>
+   <div class="card"><h3>等级 Lv ${l}</h3><div class="bar"><i style="width:${(S.xp-a)/(b-a)*100}%"></i></div><p class="muted" style="margin:6px 0 0">再得 ${b-S.xp} 经验值升到 Lv ${l+1}</p></div>
+   <div class="card"><h3>今日目标</h3><div class="bar"><i style="width:${Math.min(100,x/S.goal*100)}%"></i></div>
+     <p class="muted" style="margin:6px 0 10px">${x>=S.goal?`今天已获得 ${x} 经验值，目标达成！`:`今天 ${x} / ${S.goal} 经验值`}</p>
+     <div class="row">${[10,30,50].map(v=>`<button class="chip" data-goal="${v}" aria-pressed="${S.goal===v}">${v}${{10:' 轻松',30:' 正常',50:' 冲刺'}[v]}</button>`).join('')}</div></div>
+   <div class="card mascot">${POT('pot',64)}<div class="bubble">${SAYS[new Date().getDate()%SAYS.length]}</div></div>
+   <div class="card"><h3>设置</h3><div class="row"><button class="chip" data-set="sound" aria-pressed="${S.sound}">音效</button><button class="chip" data-set="speak" aria-pressed="${S.speakOn}">口语题</button><button class="chip" data-set="tap" aria-pressed="${S.tapSpeak}">点选时朗读</button><button class="chip" data-set="reset">清空进度</button></div>
+     <p class="muted" style="margin:8px 0 0">进度只保存在这个浏览器里。红心每 20 分钟恢复 1 颗；复习和情景对话不扣红心。离线版不连 Claude：口语题是跟读模式（听、读、自己判断），朗读用手机自带的阿拉伯语语音，手机没有这个语音就不会出声。进度只存在这个浏览器里，和 Claude 里的网页版互不相通。</p></div>`;
+}
+function checkQuestBonus(){
+  const qs=quests();
+  if(qs.every(q=>q.v>=q.n)&&!S.claimed[today()]){S.claimed={[today()]:1};S.xp+=20;S.dayXp+=20;save();toast('每日任务全部完成，额外 +20 经验值！')}
+}
+function renderSide(){const h=sideHTML();$('sideA').innerHTML=h;$('quest').innerHTML='<h2 style="margin-bottom:14px">任务与设置</h2>'+h}
+function renderStats(){tick();$('sStreak').textContent=curStreak();$('sXp').textContent=S.xp;$('sHearts').textContent=S.hearts;$('sLvl').textContent='Lv '+lvlOf(S.xp)}
+function renderWeak(){
+  const seen=ALL.filter(w=>S.w[w.id]);
+  if(!seen.length){$('weakList').innerHTML='<p class="muted">先去“学习”里完成一课，这里就会出现你学过的词。</p>';$('startReview').disabled=true;return}
+  $('startReview').disabled=false;
+  const list=seen.sort((a,b)=>S.w[a.id].s-S.w[b.id].s).slice(0,12);
+  $('weakList').innerHTML=list.map(w=>`<div><b>${esc(w.lat)}</b>${esc(w.zh)}<div class="meter">${[1,2,3,4,5].map(i=>`<i class="${S.w[w.id].s>=i?'on':''}"></i>`).join('')}</div></div>`).join('');
+}
+function renderDict(){
+  const q=$('dictQ').value.trim().toLowerCase();
+  const rows=ALL.filter(w=>!q||[w.lat,w.sc,w.zh,w.en,...(w.alt||[])].join(' ').toLowerCase().includes(q));
+  $('dictBody').innerHTML=rows.map(w=>`<tr><td><b>${esc(w.lat)}</b></td><td class="${scClass(w)}">${esc(w.sc)}</td><td>${esc(w.zh)}</td><td>${esc(w.en)}</td><td>${esc(w.u.title)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">没找到</td></tr>';
+}
+function renderAll(){renderStats();renderPath();renderSide();renderWeak();renderDict()}
+function showTab(t){
+  ['learn','quest','review','dict'].forEach(x=>{$(x).hidden=x!==t});
+  document.querySelectorAll('nav [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  if(t==='review')renderWeak();if(t==='quest')renderSide();
+  window.scrollTo(0,0);
+}
+function modal(html){$('modalBox').innerHTML=html;$('modal').hidden=false;$('modalBox').querySelector('button')?.focus()}
+function closeModal(){$('modal').hidden=true}
+
+/* ===================== 题目生成 ===================== */
+function distract(w,key,n,filter){
+  const ok=x=>x!==w&&x[key]!==w[key]&&(!filter||filter(x));
+  const pool=shuffle(w.u.words.filter(ok)),more=shuffle(ALL.filter(x=>x.u.lang===w.u.lang&&x.u!==w.u&&ok(x)));
+  const out=[];for(const x of pool.concat(more)){if(out.length>=n)break;if(!out.some(o=>o[key]===x[key]))out.push(x)}
+  return out;
+}
+function mcEx(w,mode){const key=mode==='zh'?'zh':'lat';const opts=shuffle([w,...distract(w,key,3)]);return {t:'mc',mode,w,opts,ans:opts.indexOf(w)}}
+const singles=lang=>ALL.filter(w=>w.u.lang===lang&&!strip(w.lat).includes(' '));
+/* 可以出填空/拼句的句子：短语 + 情景对话里的正确回答 */
+function sentencesOf(u){
+  const out=u.phrases.map(p=>({lat:p.lat,zh:p.zh,ctx:'练习句'}));
+  u.story.steps.forEach(s=>{if(s.q)return;s.ch.filter(c=>c.ok).forEach(c=>{const zh=storyZh(u,c.t);if(zh)out.push({lat:c.t,zh,ctx:u.story.title+(s.npc?`：${u.story.who}说「${s.npc}」`:'')})})});
+  return out.filter(s=>strip(s.lat).split(/\s+/).length>=2);
+}
+/* 用单元词表拼出正确回答的中文提示 */
+function storyZh(u,t){const p=u.phrases.find(p=>norm(p.lat)===norm(t));if(p)return p.zh;
+  const w=ALL.find(w=>norm(w.lat)===norm(t));return w?w.zh:null}
+const ex={
+  intro:w=>({t:'intro',w}),
+  toZh:w=>mcEx(w,'zh'),
+  toLat:w=>mcEx(w,'lat'),
+  script:w=>mcEx(w,'script'),
+  listen:w=>canSpeak(w.u.lang)?{...mcEx(w,'lat'),t:'listen'}:mcEx(w,'script'),
+  type:w=>({t:'type',w}),
+  match:ws=>({t:'match',ws:ws.slice(0,5)}),
+  pic:w=>{ if(!w.pic)return mcEx(w,'lat');
+    const ds=distract(w,'pic',3,x=>!!x.pic);if(ds.length<3)return mcEx(w,'lat');
+    const opts=shuffle([w,...ds]);return {t:'pic',w,opts,ans:opts.indexOf(w)}},
+  speak:item=>({t:'speak',item}),
+  build:(p,u)=>{
+    const toks=strip(p.lat).split(/\s+/);
+    const extra=shuffle(singles(u.lang).filter(w=>w.u===u).map(w=>strip(w.lat)).filter(t=>!toks.includes(t))).slice(0,3);
+    return {t:'build',p,toks,tiles:shuffle(toks.concat(extra))};
+  },
+  fill:(s,u)=>{
+    const toks=strip(s.lat).split(/\s+/);
+    const cand=toks.map((t,i)=>({t,i,w:singles(u.lang).find(w=>norm(strip(w.lat))===norm(t))})).filter(c=>c.w);
+    if(!cand.length)return null;
+    const c=pick(cand);
+    const opts=shuffle([c.t,...shuffle(singles(u.lang).filter(w=>w.u===u||Math.random()<.3).map(w=>strip(w.lat)).filter(x=>norm(x)!==norm(c.t)&&!toks.includes(x))).slice(0,3)]);
+    return {t:'fill',s,toks,bi:c.i,opts,ans:opts.indexOf(c.t),w:c.w};
+  },
+  reply:(step,u)=>({t:'reply',step,u,opts:shuffle(step.ch)})
+};
+const replySteps=u=>u.story.steps.filter(s=>s.npc&&!s.q&&s.ch.some(c=>c.ok));
+function speakItem(u){
+  const p=pick(u.phrases.concat(u.words.filter(w=>w.lat.length>3)));
+  return {lat:p.lat,sc:p.sc,zh:p.zh,alt:p.alt,lang:u.lang};
+}
+function makeLesson(l){
+  const u=l.u,ws=u.words,h=Math.ceil(ws.length/2),out=[];
+  const sOn=S.speakOn;
+  if(l.k==='n1'||l.k==='n2'){
+    const set=l.k==='n1'?ws.slice(0,h):ws.slice(h);
+    set.forEach(w=>{if(!S.w[w.id])out.push(ex.intro(w));out.push(pick([ex.toZh,ex.pic])(w))});
+    out.push(ex.match(shuffle(set)));
+    const mix=shuffle(set);
+    out.push(ex.listen(mix[0]),ex.script(mix[1]||mix[0]),ex.toLat(mix[2]||mix[0]),ex.pic(mix[3]||mix[0]),ex.type(mix[4]||mix[1]||mix[0]));
+    if(sOn)out.push(ex.speak({lat:mix[0].lat,sc:mix[0].sc,zh:mix[0].zh,alt:mix[0].alt,lang:u.lang}));
+  }else if(l.k==='prac'){
+    const sents=shuffle(sentencesOf(u));
+    sents.slice(0,3).forEach(s=>{const f=ex.fill(s,u);if(f)out.push(f)});
+    shuffle(replySteps(u)).slice(0,2).forEach(s=>out.push(ex.reply(s,u)));
+    const pw=shuffle(ws.filter(w=>w.pic));if(pw[0])out.push(ex.pic(pw[0]));
+    shuffle(u.phrases).slice(0,2).forEach(p=>out.push(ex.build(p,u)));
+    out.push(ex.match(shuffle(ws)));
+    out.push(ex.type(pick(ws)),ex.listen(pick(ws)));
+    if(sOn)out.push(ex.speak(speakItem(u)));
+    return shuffle(out);
+  }else if(l.k==='boss'){
+    const p6=shuffle(ws).slice(0,6);
+    out.push(ex.match(p6));
+    p6.forEach((w,i)=>out.push([ex.toLat,ex.type,ex.pic,ex.listen,ex.script,ex.toZh][i](w)));
+    shuffle(sentencesOf(u)).slice(0,3).forEach(s=>{const f=ex.fill(s,u);if(f)out.push(f)});
+    shuffle(replySteps(u)).slice(0,2).forEach(s=>out.push(ex.reply(s,u)));
+    u.phrases.slice(0,3).forEach(p=>out.push(ex.build(p,u)));
+    if(sOn)out.push(ex.speak(speakItem(u)));
+    const m=out.shift();return [m,...shuffle(out)];
+  }
+  return out;
+}
+function makeJump(){
+  const us=U.filter(u=>(u.part||1)===1),ws=shuffle(us.flatMap(u=>u.words)).slice(0,12),out=[];
+  ws.forEach((w,i)=>out.push([ex.toLat,ex.type,ex.pic,ex.listen,ex.toZh,ex.script][i%6](w)));
+  shuffle(us).slice(0,4).forEach(u=>{const s=pick(sentencesOf(u));const f=s&&ex.fill(s,u);if(f)out.push(f)});
+  shuffle(us).slice(0,2).forEach(u=>out.push(ex.reply(pick(replySteps(u)),u)));
+  shuffle(us).slice(0,2).forEach(u=>out.push(ex.build(pick(u.phrases),u)));
+  return [ex.match(ws.slice(0,5)),...shuffle(out)];
+}
+function makeReview(){
+  const seen=ALL.filter(w=>S.w[w.id]).sort((a,b)=>S.w[a.id].s-S.w[b.id].s||Math.random()-.5).slice(0,8);
+  const out=[ex.match(seen.slice(0,5))];
+  seen.forEach((w,i)=>out.push([ex.toLat,ex.type,ex.pic,ex.listen,ex.toZh,ex.script][i%6](w)));
+  return out;
+}
+
+/* ===================== 课程运行 ===================== */
+let R=null;
+function start(idx,review,jump){
+  tick();
+  const l=(review||jump)?null:LS[idx];
+  if(l&&l.k==='chest'){openChest(l);return}
+  if(!review&&(jump||l.k!=='story')&&S.hearts<=0){noHearts();return}
+  if(l&&l.k==='story'){startStory(l);return}
+  const q=review?makeReview():jump?makeJump():makeLesson(l);
+  R={l,review,jump,q,i:0,total:q.filter(e=>e.t!=='intro').length,okN:0,badN:0,state:'ans',sel:null,picked:[],pairs:null,combo:0,maxCombo:0,noSpeak:false};
+  openLesson();show();
+}
+function openLesson(){$('lesson').hidden=false;document.body.style.overflow='hidden'}
+function setFoot(mode,html,btn){
+  $('foot').className='foot'+(mode?' '+mode:'');
+  $('footMsg').innerHTML=html||'';$('checkBtn').textContent=btn;$('skipBtn').hidden=true;
+}
+function updProg(){
+  $('progFill').style.width=Math.min(100,R.okN/R.total*100)+'%';
+  $('lHearts').textContent=(R.review||R.story)?'∞':S.hearts;
+}
+function head(tag,kind){return `<span class="tag">${tag}</span>${R.combo>=3?`<span class="combo">连对 ${R.combo}</span>`:''}<div class="kind">${kind}</div>`}
+function spkBtn(text,lang,huge){return canSpeak(lang)?`<button class="spk${huge?' huge':''}" data-spk="${esc(text)}" aria-label="朗读（机器近似发音）">${SPK}</button>`:''}
+function promptHTML(w,mode){
+  if(mode==='zh')return `<div class="prompt">${spkBtn(w.sc,w.u.lang)}<div class="say">${esc(w.lat)}</div></div>`;
+  if(mode==='script')return `<div class="prompt">${spkBtn(w.sc,w.u.lang)}<div class="say"><span class="${scClass(w)}">${esc(w.sc)}</span></div></div>`;
+  return `<div class="prompt"><div class="say">${esc(w.zh)}</div></div>`;
+}
+function optsHTML(list,lab,say){return `<div class="opts">${list.map((x,i)=>`<button class="opt" data-o="${i}" aria-pressed="false"${say?sayAttr(say(x)):''}><kbd>${i+1}</kbd>${lab(x)}</button>`).join('')}</div>`}
+function show(){
+  const e=R.q[R.i];R.state='ans';R.sel=null;R.picked=[];
+  updProg();setFoot('','','检查');$('checkBtn').disabled=true;$('lbody').scrollTop=0;
+  const B=$('exBox');
+  if(e.t==='intro'){
+    const w=e.w;
+    B.innerHTML=`<span class="tag">新词</span><div class="intro"><span class="new">NEW</span>${w.pic?`<div class="em">${esc(w.pic)}</div>`:''}
+      <div class="lat">${esc(w.lat)}</div><div class="scr ${scClass(w)}">${esc(w.sc)}</div>
+      <div class="zh">${esc(w.zh)}</div><div class="en">${esc(w.en)}</div>
+      ${canSpeak(w.u.lang)?`<p>${spkBtn(w.sc,w.u.lang)}</p>`:''}
+      ${w.note?`<div class="note">${esc(w.note)}</div>`:''}</div>`;
+    setFoot('','记住它，然后继续','继续');$('checkBtn').disabled=false;R.state='intro';
+  }else if(e.t==='mc'){
+    const w=e.w,title={zh:'这是什么意思？',lat:w.u.lang==='shi'?'用塔谢尔希特语怎么说？':'用 Darija 怎么说？',script:'这个词怎么读？'}[e.mode];
+    B.innerHTML=head({zh:'认词',lat:'翻译',script:'认字母'}[e.mode],title)+promptHTML(w,e.mode)+optsHTML(e.opts,x=>esc(e.mode==='zh'?x.zh:x.lat),e.mode==='zh'||w.u.lang!=='ary'?null:x=>x.sc);
+  }else if(e.t==='listen'){
+    B.innerHTML=head('听力','听一听，选出你听到的')+`<div class="prompt" style="justify-content:center">${spkBtn(e.w.sc,'ary',true)}</div><p class="muted" style="text-align:center;margin-top:-8px">机器朗读，发音仅供参考</p>`+optsHTML(e.opts,x=>esc(x.lat),x=>x.sc);
+  }else if(e.t==='pic'){
+    B.innerHTML=head('看图选词',`哪一个是「${esc(e.w.zh)}」？`)+`<div class="pics">${e.opts.map((x,i)=>`<button class="opt pic" data-o="${i}" aria-pressed="false"${x.u.lang==='ary'?sayAttr(x.sc):''}><span class="em">${esc(x.pic)}</span>${esc(x.lat)}</button>`).join('')}</div>`;
+  }else if(e.t==='fill'){
+    const sent=e.toks.map((t,i)=>i===e.bi?'<span class="blank" id="blank">　</span>':esc(t)).join(' ');
+    B.innerHTML=head('句子填空','选词填空')+`<p class="hint">情景：${esc(e.s.ctx)}</p><div class="sent">${sent}</div><p class="hint">意思：${esc(e.s.zh)}</p>`+optsHTML(e.opts,x=>esc(x),x=>scOf(x));
+  }else if(e.t==='reply'){
+    const u=e.u,st=u.story;
+    B.innerHTML=head('回答对方',`${esc(st.who)}（${esc(st.role)}）对你说：`)+
+      `<div class="npc"><span class="ava" style="background:${st.ava}">${esc(st.who[0])}</span><div class="line">${esc(e.step.npc)}<span class="tr" hidden id="trl">${esc(e.step.zh||'')}</span><br><button class="trbtn" data-tr>显示翻译</button></div></div>
+      <p class="hint">你应该怎么回答？</p>`+optsHTML(e.opts,c=>esc(c.t),c=>scOf(c.t));
+  }else if(e.t==='type'){
+    const w=e.w;
+    B.innerHTML=head('拼写','用拉丁字母写出来')+promptHTML(w,'lat')+`<input class="typ" id="typIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：shukran" aria-label="输入拼写"><p class="muted">大小写、空格和常见的不同拼法都算对。</p>`;
+    const inp=$('typIn');setTimeout(()=>inp.focus(),50);inp.addEventListener('input',()=>{$('checkBtn').disabled=!inp.value.trim()});
+  }else if(e.t==='match'){
+    R.pairs={left:null,right:null,done:0,miss:0};
+    B.innerHTML=head('配对','把对应的配成一对')+`<div class="match">
+      <div class="col">${shuffle(e.ws).map(w=>`<button class="opt" data-ml="${w.id}"${w.u.lang==='ary'?sayAttr(w.sc):''}>${esc(w.lat)}</button>`).join('')}</div>
+      <div class="col">${shuffle(e.ws).map(w=>`<button class="opt" data-mr="${w.id}">${esc(w.zh)}</button>`).join('')}</div></div>`;
+    setFoot('','点左边一个，再点右边对应的','检查');
+  }else if(e.t==='build'){
+    B.innerHTML=head('拼句子','用词块拼出这句话')+`<div class="prompt"><div class="say">${esc(e.p.zh)}</div></div>
+      <div class="ans" id="ansRow" aria-label="你的答案"></div><div class="bank" id="bank">${e.tiles.map((t,i)=>`<button class="tile" data-t="${i}"${sayAttr(scOf(t))}>${esc(t)}</button>`).join('')}</div>`;
+  }else if(e.t==='speak'){
+    if(R.noSpeak){R.i++;R.total--;next();return}
+    showSpeak(e);
+  }
+}
+
+/* ---------- 口语题 ---------- */
+const MIC={on:false,text:'',partial:'',
+  onPartial(t){this.partial=t;paintHeard()},
+  onFinal(t){this.text=(this.text+' '+t).trim();this.partial='';paintHeard()},
+  onState(st,why){this.on=st==='listening';const b=$('micBtn');if(b){b.classList.toggle('rec',this.on);$('micLbl').textContent=this.on?'正在听……说完再点一下':'点一下，开始说'}
+    if(!this.on&&R&&R.q[R.i]?.t==='speak'&&R.state==='ans'){paintHeard();$('checkBtn').disabled=!this.text}}
+};
+function paintHeard(){const h=$('heard');if(h)h.textContent=(MIC.text+' '+(MIC.partial||'')).trim()||'……'}
+function showSpeak(e){
+  const it=e.item,live=!!CAP.dict;
+  MIC.text='';MIC.partial='';R.tries=R.tries||0;
+  $('exBox').innerHTML=head('口语',live?'大声读出来':'跟读练习')+`
+    <div class="prompt">${spkBtn(it.sc,it.lang)}<div class="say">${esc(it.lat)}<small class="${it.lang==='shi'?'tf':'ar'}" style="font-size:22px">${esc(it.sc)}</small><small>${esc(it.zh)}</small></div></div>
+    ${live?`<div class="mic"><button class="spk huge" id="micBtn" aria-label="麦克风">${MICI}</button><span class="muted" id="micLbl">点一下，开始说</span><div class="heard" id="heard"></div></div>
+      <p class="muted">系统会把你说的话转成文字，再和标准说法比较。语音识别不是专门为 Darija 做的，有时会听错，所以口语题不扣红心。</p>`
+     :`<div class="mic"><p class="muted" style="text-align:center">这个设备上用不了麦克风（需要电脑或安卓手机的 Chrome，或 Claude 桌面版）。<br>先听机器朗读，再大声跟读，读完自己判断。</p></div>`}`;
+  $('skipBtn').hidden=false;$('skipBtn').textContent='现在不方便说';
+  if(!live){setFoot('','大声读一遍','我读完了');$('skipBtn').hidden=false;$('checkBtn').disabled=false;R.state='self'}
+}
+function scoreSpeech(heard,it){
+  const forms=[it.lat,...(it.alt||[])];
+  let s=Math.max(...forms.map(f=>sim(norm(heard),norm(f))),sim(arNorm(heard),arNorm(it.sc)));
+  return Math.round(s*100);
+}
+async function tutor(it,heard,box){
+  if(!CAP.sample){box.textContent='这里用不了 AI 点评。';return}
+  box.textContent='茶壶老师正在听……';
+  try{
+    const r=await CAP.sample(`你是一位耐心的摩洛哥阿拉伯语（Darija）口语老师，学生是说中文的游客。
+学生想说的是：${it.lat}（阿拉伯字母：${it.sc}，意思：${it.zh}）。
+语音识别听到的是：「${heard}」。语音识别不是为 Darija 训练的，结果可能有偏差，请据此谨慎推断。
+请用中文写 2 句以内的点评：如果基本一致就具体地鼓励；如果有差别，指出最可能读错的一个音（例如 3/ع、kh、gh、q、h 或吞掉元音），并给一个具体的发音小窍门。不要用列表，不要寒暄。`,{modelTier:'default'});
+    box.textContent=r.text.trim();
+  }catch(err){box.textContent=err?.code==='rate_limited'?'点评太频繁了，稍后再试。':'这次没能拿到点评。'}
+}
+
+/* ---------- 情景对话 ---------- */
+function startStory(l){
+  const st=l.u.story;
+  R={l,story:true,st,u:l.u,si:0,q:st.steps,i:0,total:st.steps.length,okN:0,badN:0,combo:0,maxCombo:0,state:'story',log:[],tries:0};
+  openLesson();
+  R.log.push(`<p class="narr">${esc(st.scene)}</p>`);
+  storyStep();
+}
+function storyStep(){
+  updProg();
+  if(R.si>=R.q.length){endLesson(true);return}
+  const s=R.q[R.si],st=R.st,u=R.u;
+  const ava=`<span class="ava" style="background:${st.ava}">${esc(st.who[0])}</span>`;
+  let line='';
+  if(s.narr&&!R.npcShown)R.log.push(`<p class="narr">${esc(s.narr)}</p>`);
+  if(s.npc&&!R.npcShown){line=`<div class="npc">${ava}<div class="line">${esc(s.npc)}${canSpeak(u.lang)?` <button class="trbtn" data-spk="${esc(s.npc)}">朗读</button>`:''}${s.zh?`<span class="tr" hidden>${esc(s.zh)}</span><br><button class="trbtn" data-tr>显示翻译</button>`:''}</div></div>`;R.log.push(line);R.npcShown=true}
+  R.npcShown=true;
+  const ask=s.q||s.ask||'你怎么回答？';
+  R.opts=shuffle(s.ch);R.sel=null;R.state='ans';
+  $('exBox').innerHTML=`<span class="tag">情景对话 · ${esc(st.title)}</span><div class="kind" style="font-size:20px">${esc(st.who)}<span class="muted">（${esc(st.role)}）</span></div>${R.log.join('')}
+    <p class="hint" style="font-weight:700;color:var(--ink)">${esc(ask)}</p>`+optsHTML(R.opts,c=>esc(c.t),s.q?null:c=>scOf(c.t));
+  setFoot('','','检查');$('checkBtn').disabled=true;
+  $('lbody').scrollTop=$('lbody').scrollHeight;
+}
+function storyCheck(){
+  const s=R.q[R.si],c=R.opts[R.sel],st=R.st,ava=`<span class="ava" style="background:${st.ava}">${esc(st.who[0])}</span>`;
+  const isQ=!!s.q;
+  if(!isQ)R.log.push(`<div class="npc me"><span class="ava" style="background:var(--sun);color:#5b3a00">我</span><div class="line">${esc(c.t)}</div></div>`);
+  if(c.r)R.log.push(`<div class="npc">${ava}<div class="line">${esc(c.r)}<span class="tr">${esc(c.rz||'')}</span></div></div>`);
+  if(c.ok){
+    R.okN++;R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);beep('ok');
+    if(isQ)R.log.push(`<p class="narr">✓ ${esc(c.t)}</p>`);
+    R.si++;R.npcShown=false;R.state='fb';
+    $('exBox').innerHTML=`<span class="tag">情景对话 · ${esc(st.title)}</span><div class="kind" style="font-size:20px">${esc(st.who)}<span class="muted">（${esc(st.role)}）</span></div>${R.log.join('')}`;
+    setFoot('ok',`${POT('potjoy',44)}<span><b>${pick(['说得好！','对了！','Mzyan!','聊得很自然！'])}</b></span>`,'继续');
+  }else{
+    R.badN++;R.combo=0;beep('no');
+    if(isQ)R.log.push(`<p class="narr">✗ 不是「${esc(c.t)}」</p>`);
+    R.state='fb';R.retry=true;
+    $('exBox').innerHTML=`<span class="tag">情景对话 · ${esc(st.title)}</span><div class="kind" style="font-size:20px">${esc(st.who)}<span class="muted">（${esc(st.role)}）</span></div>${R.log.join('')}`;
+    setFoot('no',`${POT('potsad',44)}<span><b>${isQ?'再想想':'对方好像有点懵'}</b>情景对话不扣红心，再选一次。</span>`,'再试一次');
+  }
+  updProg();$('checkBtn').disabled=false;$('checkBtn').focus();$('lbody').scrollTop=$('lbody').scrollHeight;
+}
+
+/* ---------- 宝箱 ---------- */
+function openChest(l){
+  if(S.done[l.key]){toast('这个宝箱已经打开过了');return}
+  const g=pick([15,20,25,30]);
+  S.done[l.key]=(S.done[l.key]||0)+1;tick();S.xp+=g;S.dayXp+=g;
+  if(S.hearts<5)S.hearts=Math.min(5,S.hearts+1);
+  save();beep('win');
+  modal(`<div style="text-align:center">${POT('potjoy',100)}<h3>打开宝箱！</h3><p style="font-size:22px;font-weight:800;color:var(--blue2)">+${g} 经验值 · +1 红心</p><p class="muted">继续闯关，单元挑战就在前面。</p><button class="big" data-act="close">太好了</button></div>`);
+  checkQuestBonus();renderAll();
+}
+
+/* ---------- 判题 ---------- */
+function renderBuild(){
+  const e=R.q[R.i];
+  $('ansRow').innerHTML=R.picked.map((ti,j)=>`<button class="tile" data-a="${j}">${esc(e.tiles[ti])}</button>`).join('');
+  document.querySelectorAll('#bank .tile').forEach(b=>b.classList.toggle('used',R.picked.includes(+b.dataset.t)));
+  $('checkBtn').disabled=!R.picked.length;
+}
+function mark(w,ok){if(!w)return;const r=S.w[w.id]||(S.w[w.id]={s:0,n:0});r.n++;r.s=Math.max(0,Math.min(5,r.s+(ok?1:-1)))}
+function check(){
+  if(R.story){
+    if(R.state==='fb'){R.retry=false;storyStep();return}
+    storyCheck();return;
+  }
+  const e=R.q[R.i];
+  if(R.state==='intro'){S.w[e.w.id]||(S.w[e.w.id]={s:0,n:0});R.i++;next();return}
+  if(R.state==='fb'){R.i++;next();return}
+  if(R.state==='self'){ /* 无麦克风：自评 */
+    R.state='selfrate';
+    setFoot('',`<span>听听自己读得怎么样？</span>`,'读得不错');
+    $('skipBtn').hidden=false;$('skipBtn').textContent='再练练';return;
+  }
+  if(R.state==='selfrate'){S.qd.speak++;R.okN++;feedbackOk('跟读完成！','');return}
+  let ok=false,right='',extra='';
+  if(e.t==='mc'||e.t==='listen'||e.t==='pic'){
+    ok=R.sel===e.ans;
+    document.querySelectorAll('[data-o]').forEach(b=>{const i=+b.dataset.o;if(i===e.ans)b.classList.add('good');else if(i===R.sel)b.classList.add('bad');b.disabled=true});
+    right=e.mode==='zh'?e.w.zh:e.w.lat;if(e.mode!=='zh')extra=e.w.zh;
+    mark(e.w,ok);
+  }else if(e.t==='fill'){
+    ok=R.sel===e.ans;right=e.toks.join(' ');extra=e.s.zh;
+    $('blank').textContent=e.opts[R.sel];
+    document.querySelectorAll('[data-o]').forEach(b=>{const i=+b.dataset.o;if(i===e.ans)b.classList.add('good');else if(i===R.sel)b.classList.add('bad');b.disabled=true});
+    mark(e.w,ok);
+  }else if(e.t==='reply'){
+    const c=e.opts[R.sel];ok=!!c.ok;
+    right=e.step.ch.filter(x=>x.ok).map(x=>x.t).join(' / ');
+    extra=ok?(c.rz||''):(c.r?`${e.u.story.who}会说：${c.r}（${c.rz}）`:'');
+    document.querySelectorAll('[data-o]').forEach(b=>{const x=e.opts[+b.dataset.o];if(x.ok)b.classList.add('good');else if(+b.dataset.o===R.sel)b.classList.add('bad');b.disabled=true});
+  }else if(e.t==='type'){
+    const v=$('typIn').value,j=judgeType(v,e.w);ok=j>0;$('typIn').disabled=true;
+    right=e.w.lat;if(j===1)extra='有一个小拼写差异，标准写法：'+e.w.lat;
+    mark(e.w,ok);
+  }else if(e.t==='build'){
+    const said=R.picked.map(i=>e.tiles[i]).join(' ');
+    ok=norm(said)===norm(e.toks.join(' '));right=e.p.lat;extra=e.p.sc;
+    document.querySelectorAll('.tile').forEach(b=>b.disabled=true);
+  }else if(e.t==='speak'){
+    if(MIC.on){CAP.dict.stop().catch(()=>{})}
+    const it=e.item,heard=MIC.text,sc=scoreSpeech(heard,it);
+    R.tries++;
+    const pass=sc>=55;
+    $('exBox').querySelectorAll('.tutor').forEach(x=>x.remove());
+    const fb=document.createElement('div');fb.className='tutor';
+    fb.innerHTML=`${POT(pass?'potjoy':'pot',40)}<div><div class="score">${pass?'说得好！':'还差一点'}（相似度 ${sc}%）</div><div class="muted">识别到：<span id="heardTxt"></span></div>${CAP.sample?'<button class="trbtn" id="tutorBtn">请茶壶老师点评发音</button>':''}<div id="tutorOut"></div></div>`;
+    $('exBox').appendChild(fb);$('heardTxt').textContent=heard||'（没听到）';
+    $('tutorBtn')?.addEventListener('click',()=>{$('tutorBtn').remove();tutor(it,heard||'（没听到）',$('tutorOut'))});
+    if(pass||R.tries>=3){S.qd.speak++;R.tries=0;R.okN++;R.state='fb';beep(pass?'ok':'tap');
+      if(pass){R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo)}
+      setFoot(pass?'ok':'',`${POT(pass?'potjoy':'pot',44)}<span><b>${pass?'很棒！':'已经练了 3 次，先往下走'}</b>口语题不扣红心</span>`,'继续');
+      save();updProg();$('checkBtn').disabled=false;return}
+    MIC.text='';MIC.partial='';R.state='ans';
+    setFoot('',`<span>再说一次试试（第 ${R.tries+1}/3 次）</span>`,'检查');$('skipBtn').hidden=false;$('checkBtn').disabled=true;return;
+  }
+  feedback(ok,right,extra,e);
+}
+function feedbackOk(title,extra){
+  R.state='fb';beep('ok');R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);
+  setFoot('ok',`${POT('potjoy',44)}<span><b>${title}</b>${esc(extra)}</span>`,'继续');save();updProg();$('checkBtn').disabled=false;$('checkBtn').focus();
+}
+function feedback(ok,right,extra,e){
+  R.state='fb';
+  if(ok){
+    R.okN++;R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);beep('ok');
+    const cm=[5,8,10,15].includes(R.combo)?`连对 ${R.combo} 题！`:'';
+    setFoot('ok',`${POT('potjoy',44)}<span><b>${cm||pick(['太棒了！','对了！','Mzyan!','完全正确！','Bzzaf mzyan!'])}</b>${esc(extra&&!['mc','pic','listen'].includes(e.t)?extra:'')}${e.w?.note?' · '+esc(e.w.note):''}</span>`,'继续');
+  }else{
+    R.badN++;R.combo=0;beep('no');
+    if(!R.review){S.hearts=Math.max(0,S.hearts-1);if(S.hearts===4)S.hts=Date.now()}
+    R.q.push(e.t==='mc'?mcEx(e.w,e.mode):e.t==='build'?{...e,tiles:shuffle(e.tiles)}:e.t==='fill'||e.t==='reply'?{...e,opts:shuffle(e.opts),ans:undefined}:e);
+    const last=R.q[R.q.length-1];if(last.t==='fill')last.ans=last.opts.indexOf(e.opts[e.ans]);
+    setFoot('no',`${POT('potsad',44)}<span><b>正确答案：</b>${esc(right)}${extra?'<br>'+esc(extra):''}</span>`,'继续');
+  }
+  save();updProg();$('checkBtn').disabled=false;$('checkBtn').focus();
+}
+function next(){
+  if(!R.review&&!R.story&&S.hearts<=0){endLesson(false);return}
+  if(R.i>=R.q.length){endLesson(true);return}
+  show();
+}
+function confetti(){const c=['#2648c4','#f2b632','#d6435a','#14935f','#7b3fb8'];return `<div class="conf">${Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('')}</div>`}
+function endLesson(win){
+  const r=R;let gain=0;
+  if(win){
+    const acc=r.okN/(r.okN+r.badN||1);
+    gain=r.story?15:r.review?10:r.jump?30:(r.l.k==='boss'?20:10)+(r.badN===0?5:0)+Math.floor(r.maxCombo/5)*2;
+    if(r.review){S.hearts=Math.min(5,S.hearts+1);S.qd.rev++}
+    else if(r.jump){LS.forEach(l=>{if((l.u.part||1)===1&&!S.done[l.key])S.done[l.key]=1})}
+    else S.done[r.l.key]=(S.done[r.l.key]||0)+1;
+    if(r.story)S.qd.story++;
+    tick();S.xp+=gain;S.dayXp+=gain;S.qd.combo=Math.max(S.qd.combo,r.maxCombo);
+    const t=today();if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t}
+    save();beep('win');
+    const title=r.story?'对话完成！':r.review?'复习完成！':r.jump?'跳级成功！第二部分已解锁':r.l.k==='boss'?'单元通关！':'本课完成！';
+    $('exBox').innerHTML=`<div class="done">${confetti()}${POT('potjoy',120)}
+      <h2>${title}</h2><p class="muted">${r.badN===0?'一次没错，Bzzaf mzyan!':r.story?'选错的地方也看到对方的反应了。':'错的题已经重新练过一遍了。'}</p>
+      <div class="tiles3"><div><b>+${gain}</b>经验值</div><div><b>${Math.round(acc*100)}%</b>正确率</div><div><b>${r.maxCombo}</b>最高连对</div></div>
+      <p class="muted">连胜 ${S.streak} 天 · Lv ${lvlOf(S.xp)}</p></div>`;
+    checkQuestBonus();
+  }else{
+    $('exBox').innerHTML=`<div class="done">${POT('potsad',110)}<h2>红心用完了</h2><p class="muted">去“复习”练一组能恢复 1 颗红心，或者等 20 分钟自动恢复。</p></div>`;
+  }
+  $('progFill').style.width='100%';
+  setFoot(win?'ok':'no','',win?'回到首页':'好的');$('checkBtn').disabled=false;R.state='end';$('checkBtn').focus();
+}
+function closeLesson(){if(MIC.on)CAP.dict?.stop().catch(()=>{});try{CAP.tts?.stop()}catch(e){}R=null;$('lesson').hidden=true;document.body.style.overflow='';renderAll()}
+function noHearts(){
+  modal(`<h3>红心用完了</h3><p>做一组复习可以恢复 1 颗红心（复习不扣心），也可以等一会儿：每 20 分钟自动恢复 1 颗。情景对话不需要红心。</p>
+   <div class="row"><button class="big" data-act="rev">去复习</button><button class="chip" data-act="close">稍后再说</button></div>`);
+}
+
+/* ===================== 事件 ===================== */
+document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
+$('dictQ').addEventListener('input',renderDict);
+$('startReview').onclick=()=>start(0,true);
+document.addEventListener('click',ev=>{
+  const g=ev.target.closest('[data-goal]');if(g){S.goal=+g.dataset.goal;save();renderSide();return}
+  const st=ev.target.closest('[data-set]');if(!st)return;
+  if(st.dataset.set==='sound'){S.sound=!S.sound;save();renderSide()}
+  if(st.dataset.set==='speak'){S.speakOn=!S.speakOn;save();renderSide()}
+  if(st.dataset.set==='tap'){S.tapSpeak=!S.tapSpeak;save();renderSide()}
+  if(st.dataset.set==='reset')modal(`<h3>清空所有进度？</h3><p>经验值、连胜、已学的词都会被清空，不能恢复。</p><div class="row"><button class="big" style="background:var(--red);box-shadow:0 5px 0 #9c2a3c" data-act="reset">清空</button><button class="chip" data-act="close">取消</button></div>`);
+});
+$('pathWrap').addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-tip]');
+  if(t){const u=U.find(x=>x.id===t.dataset.tip);modal(`<h3>${esc(u.title)} · 小贴士</h3><ul>${u.tips.map(x=>`<li>${x}</li>`).join('')}</ul><button class="big" data-act="close">知道了</button>`);return}
+  if(ev.target.closest('[data-jump]')){start(0,false,true);return}
+  const n=ev.target.closest('[data-l]');if(!n)return;
+  if(n.classList.contains('lock')){toast('先完成前面的关卡');return}
+  start(+n.dataset.l,false);
+});
+$('modal').addEventListener('click',ev=>{
+  if(ev.target===$('modal')){closeModal();return}
+  const a=ev.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='close')closeModal();
+  if(act==='rev'){closeModal();showTab('review');if(ALL.some(w=>S.w[w.id]))start(0,true)}
+  if(act==='reset'){S=base();save();closeModal();renderAll();toast('进度已清空')}
+  if(act==='quitok'){closeModal();closeLesson()}
+});
+$('quit').onclick=()=>{if(!R||R.state==='end'){closeLesson();return}
+  modal(`<h3>现在退出？</h3><p>这一关的进度不会保存。</p><div class="row"><button class="big" data-act="quitok">退出</button><button class="chip" data-act="close">继续学</button></div>`)};
+$('checkBtn').onclick=()=>{if(!R)return;if(R.state==='end'){const back=R.review;closeLesson();if(back)showTab('review');return}check()};
+$('skipBtn').onclick=()=>{
+  if(!R)return;
+  if(R.state==='selfrate'){R.state='self';setFoot('','再听一遍、再大声读一遍','我读完了');$('skipBtn').hidden=false;$('skipBtn').textContent='现在不方便说';return}
+  if(MIC.on)CAP.dict?.stop().catch(()=>{});
+  R.noSpeak=true;R.total--;R.tries=0;R.i++;toast('这一关先跳过口语题');next();
+};
+$('exBox').addEventListener('click',ev=>{
+  if(!R)return;
+  const sp=ev.target.closest('[data-spk]');if(sp){speak(sp.dataset.spk,R.story?R.u.lang:(R.q[R.i]?.w?.u.lang||R.q[R.i]?.item?.lang||'ary'));return}
+  const tr=ev.target.closest('[data-tr]');if(tr){const t=tr.parentElement.querySelector('.tr');if(t)t.hidden=false;tr.remove();return}
+  if(ev.target.closest('#micBtn')){
+    if(!CAP.dict||R.state!=='ans')return;
+    if(MIC.on){CAP.dict.stop().catch(()=>{});return}
+    MIC.text='';MIC.partial='';paintHeard();
+    CAP.dict.start().catch(err=>{if(err?.code==='not_granted'){toast('没有麦克风权限，这一关先跳过口语题');$('skipBtn').click()}else toast('麦克风没有启动，再点一次试试')});
+    return;
+  }
+  const sy=ev.target.closest('[data-say]');let spoke=false;if(sy&&S.tapSpeak&&!sy.disabled&&canSpeak('ary')){speak(sy.dataset.say,'ary');spoke=true}
+  if(R.state!=='ans')return;
+  const o=ev.target.closest('[data-o]');
+  if(o){R.sel=+o.dataset.o;document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b===o));$('checkBtn').disabled=false;if(!spoke)beep('tap');
+    const e=R.q[R.i];if(e&&e.t==='fill')$('blank').textContent=e.opts[R.sel];return}
+  const tb=ev.target.closest('[data-t]');
+  if(tb){const i=+tb.dataset.t;if(!R.picked.includes(i)){R.picked.push(i);renderBuild()}return}
+  const ta=ev.target.closest('[data-a]');
+  if(ta){R.picked.splice(+ta.dataset.a,1);renderBuild();return}
+  const ml=ev.target.closest('[data-ml]'),mr=ev.target.closest('[data-mr]');
+  if(ml||mr){
+    const e=R.q[R.i],P=R.pairs;
+    if(ml){P.left=ml.dataset.ml;document.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b===ml))}
+    if(mr){P.right=mr.dataset.mr;document.querySelectorAll('[data-mr]').forEach(b=>b.setAttribute('aria-pressed',b===mr))}
+    if(P.left&&P.right){
+      const lb=document.querySelector(`[data-ml="${P.left}"]`),rb=document.querySelector(`[data-mr="${P.right}"]`);
+      if(P.left===P.right){if(!spoke)beep('tap');lb.classList.add('done');rb.classList.add('done');mark(W[P.left],true);P.done++}
+      else{beep('no');[lb,rb].forEach(b=>{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)});mark(W[P.left],false);P.miss++}
+      [lb,rb].forEach(b=>b.setAttribute('aria-pressed','false'));P.left=P.right=null;
+      if(P.done===e.ws.length){R.state='fb';R.okN++;if(!P.miss){R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo)}beep('ok');save();updProg();
+        setFoot('ok',`${POT('potjoy',44)}<span><b>全部配对！</b>${P.miss?`错了 ${P.miss} 次，已记进复习`:''}</span>`,'继续');$('checkBtn').disabled=false;$('checkBtn').focus()}
+    }
+  }
+});
+document.addEventListener('keydown',ev=>{
+  if($('lesson').hidden||!R||!$('modal').hidden)return;
+  if(ev.key==='Enter'&&!$('checkBtn').disabled){ev.preventDefault();$('checkBtn').click();return}
+  if(R.state==='ans'&&/^[1-4]$/.test(ev.key)&&document.activeElement?.id!=='typIn')document.querySelector(`[data-o="${+ev.key-1}"]`)?.click();
+});
+setInterval(()=>{if($('lesson').hidden)renderStats()},60000);
+renderAll();
+}
+</script>
+</body>
+</html>
