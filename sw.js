@@ -1,5 +1,5 @@
 // Darija 每日一练：离线缓存。改了内容就把版本号加 1。
-const CACHE = 'darija-v1';
+const CACHE = 'darija-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

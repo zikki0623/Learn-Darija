@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darija 每日一练（离线版）</title>
+<title>Darija 每日一练</title>
 <meta name="claude:search" content="一个像多邻国那样的摩洛哥阿拉伯语（Darija）闯关学习网页，附带一点塔谢尔希特柏柏尔语。每个单元有新词课、练习课、情景对话小故事、宝箱和单元挑战，题型包括看图选词、句子填空、回答对方、连线配对、拼句子、拼写、听力和口语跟读。带经验值、等级、连胜、红心、每日任务，以马若雷勒蓝为主色，有茶壶吉祥物，手机上有底部导航栏。">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2648c4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Darija">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
@@ -19,6 +26,45 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .tf{font-family:"Noto Sans Tifinagh",sans-serif}
 [hidden]{display:none!important}
 .muted{color:var(--mute);font-size:14px}
+
+/* ---------- 动画 ---------- */
+@keyframes slideIn{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes footIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-8px) scale(1.05)}70%{transform:translateY(0) scale(.97)}100%{transform:none}}
+@keyframes tileIn{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bubL{from{opacity:0;transform:translateX(-24px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes bubR{from{opacity:0;transform:translateX(24px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1.1)}100%{transform:none}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(242,182,50,.7)}100%{box-shadow:0 0 0 14px rgba(242,182,50,0)}}
+.ex.enter{animation:slideIn .34s cubic-bezier(.2,.8,.2,1)}
+main:not([hidden]),.pane:not([hidden]){animation:fadeUp .3s ease-out}
+#lesson:not([hidden]){animation:sheetUp .38s cubic-bezier(.2,.8,.2,1)}
+.foot.ok,.foot.no{animation:footIn .28s cubic-bezier(.2,.8,.2,1)}
+.foot.ok .msg svg,.foot.no .msg svg{animation:hop .55s ease-out}
+.opt,.tile,.chip,.node,.big{transition:transform .12s ease,background-color .15s,border-color .15s,box-shadow .12s,opacity .3s}
+.opt:active,.tile:active,.chip:active{transform:scale(.96)}
+.opt[aria-pressed=true]{transform:translateY(-2px)}
+.opt.good{animation:pop .4s ease-out}
+.opt.bad{animation:shake .42s ease-out}
+.match .opt.done{animation:pop .3s ease-out}
+.ans .tile.in{animation:tileIn .22s cubic-bezier(.2,.8,.2,1)}
+.npc.fresh{animation:bubL .32s cubic-bezier(.2,.8,.2,1) both}
+.npc.me.fresh{animation-name:bubR}
+.narr.fresh{animation:fadeUp .3s both}
+.combo{animation:popIn .35s ease-out}
+.hurt{animation:shake .45s ease-out}
+.done svg{animation:hop .7s ease-out .1s both}
+.tiles3 div{animation:popIn .4s ease-out both}
+.tiles3 div:nth-child(2){animation-delay:.12s}.tiles3 div:nth-child(3){animation-delay:.24s}
+.node:not(.lock):hover{transform:scale(1.06)}
+.node.cur{animation:bob 1.6s ease-in-out infinite,glow 1.6s ease-out infinite}
+.prog i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.modal:not([hidden]) .box{animation:popIn .3s ease-out}
+.toast:not([hidden]){animation:fadeUp .25s ease-out}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -827,7 +873,7 @@ const KEY='darija-daily-v1',REGEN=20*60*1000;
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ds(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
-const base=()=>({xp:0,day:'',dayXp:0,goal:30,streak:0,last:'',hearts:5,hts:Date.now(),done:{},w:{},sound:true,speakOn:true,tapSpeak:true,qd:{day:'',story:0,combo:0,speak:0,rev:0},claimed:{}});
+const base=()=>({xp:0,day:'',dayXp:0,goal:30,streak:0,last:'',hearts:5,hts:Date.now(),done:{},w:{},sound:true,speakOn:true,tapSpeak:true,haptic:true,qd:{day:'',story:0,combo:0,speak:0,rev:0},claimed:{}});
 function migrate(s){ /* 旧版：unit-0/1/2 → n1/n2/prac */
   const m={'0':'n1','1':'n2','2':'prac'};
   Object.keys(s.done||{}).forEach(k=>{const p=k.split('-');if(p.length===2&&m[p[1]]){s.done[p[0]+'-'+m[p[1]]]=s.done[k];delete s.done[k]}});
@@ -883,8 +929,18 @@ function judgeType(input,w){
 }
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2600)}
 
+/* 震动：Xcode 做的 iPhone App 用系统触感；安卓浏览器用 vibrate；iPhone 网页不支持 */
+function buzz(kind){
+  if(!S.haptic)return;
+  try{
+    const h=window.webkit?.messageHandlers?.haptic;
+    if(h){h.postMessage(kind);return}
+    if(navigator.vibrate)navigator.vibrate({ok:15,no:[40,50,70],tap:8,win:[20,40,20,40,60]}[kind]||10);
+  }catch(e){}
+}
 let actx=null;
 function beep(kind){
+  buzz(kind);
   if(!S.sound)return;
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
     const notes={ok:[660,880],no:[220,180],win:[523,659,784,1047],tap:[520]}[kind];
@@ -892,14 +948,22 @@ function beep(kind){
       const t=actx.currentTime+i*.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==='no'?.07:.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
       o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)})}catch(e){}
 }
-function arVoice(){try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}}
-function canSpeak(lang){return lang==='ary'&&(!!CAP.tts||!!arVoice())}
+/* 浏览器语音列表是异步加载的：先占位，加载好后再判断有没有阿拉伯语 */
+let VOICES=[],VLOADED=false;
+function loadVoices(){try{const v=speechSynthesis.getVoices()||[];if(v.length){VOICES=v;VLOADED=true}}catch(e){}}
+try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
+setTimeout(loadVoices,500);setTimeout(loadVoices,2000);
+function arVoice(){if(!VLOADED)loadVoices();return VOICES.find(v=>/^ar/i.test(v.lang))||null}
+const hasTTS=()=>{try{return 'speechSynthesis' in window}catch(e){return false}};
+function canSpeak(lang){return lang==='ary'&&(!!CAP.tts||!!arVoice()||(hasTTS()&&!VLOADED))}
 function speak(text,lang){
   if(lang!=='ary')return;
   if(CAP.tts){CAP.tts.speak(text,{language:'ar',rate:.85}).catch(()=>{});return}
+  if(!hasTTS()){toast('这个浏览器不支持朗读');return}
   const v=arVoice();
-  if(!v){toast('这台设备没有阿拉伯语语音');return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}
+  if(!v&&VLOADED){toast('这台设备没有阿拉伯语语音，可以在系统设置里下载');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang='ar-SA';u.rate=.8;
+    speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
 }
 /* 点选时朗读：找出 Darija 文本对应的阿拉伯字母写法 */
 function scOf(t){
@@ -959,8 +1023,8 @@ function sideHTML(){
      <p class="muted" style="margin:6px 0 10px">${x>=S.goal?`今天已获得 ${x} 经验值，目标达成！`:`今天 ${x} / ${S.goal} 经验值`}</p>
      <div class="row">${[10,30,50].map(v=>`<button class="chip" data-goal="${v}" aria-pressed="${S.goal===v}">${v}${{10:' 轻松',30:' 正常',50:' 冲刺'}[v]}</button>`).join('')}</div></div>
    <div class="card mascot">${POT('pot',64)}<div class="bubble">${SAYS[new Date().getDate()%SAYS.length]}</div></div>
-   <div class="card"><h3>设置</h3><div class="row"><button class="chip" data-set="sound" aria-pressed="${S.sound}">音效</button><button class="chip" data-set="speak" aria-pressed="${S.speakOn}">口语题</button><button class="chip" data-set="tap" aria-pressed="${S.tapSpeak}">点选时朗读</button><button class="chip" data-set="reset">清空进度</button></div>
-     <p class="muted" style="margin:8px 0 0">进度只保存在这个浏览器里。红心每 20 分钟恢复 1 颗；复习和情景对话不扣红心。离线版不连 Claude：口语题是跟读模式（听、读、自己判断），朗读用手机自带的阿拉伯语语音，手机没有这个语音就不会出声。进度只存在这个浏览器里，和 Claude 里的网页版互不相通。</p></div>`;
+   <div class="card"><h3>设置</h3><div class="row"><button class="chip" data-set="sound" aria-pressed="${S.sound}">音效</button><button class="chip" data-set="speak" aria-pressed="${S.speakOn}">口语题</button><button class="chip" data-set="tap" aria-pressed="${S.tapSpeak}">点选时朗读</button><button class="chip" data-set="haptic" aria-pressed="${S.haptic}">震动</button><button class="chip" data-set="reset">清空进度</button></div>
+     <p class="muted" style="margin:8px 0 0">进度只保存在这个浏览器里。红心每 20 分钟恢复 1 颗；复习和情景对话不扣红心。这是离线 App 版，不连 Claude：口语题是跟读模式（听、读、自己判断），朗读用手机自带的阿拉伯语语音，手机没有这个语音就不会出声。进度只存在这个浏览器里，和 Claude 里的网页版互不相通。</p></div>`;
 }
 function checkQuestBonus(){
   const qs=quests();
@@ -1119,7 +1183,7 @@ function optsHTML(list,lab,say){return `<div class="opts">${list.map((x,i)=>`<bu
 function show(){
   const e=R.q[R.i];R.state='ans';R.sel=null;R.picked=[];
   updProg();setFoot('','','检查');$('checkBtn').disabled=true;$('lbody').scrollTop=0;
-  const B=$('exBox');
+  const B=$('exBox');B.classList.remove('enter');void B.offsetWidth;B.classList.add('enter');
   if(e.t==='intro'){
     const w=e.w;
     B.innerHTML=`<span class="tag">新词</span><div class="intro"><span class="new">NEW</span>${w.pic?`<div class="em">${esc(w.pic)}</div>`:''}
@@ -1203,7 +1267,7 @@ function startStory(l){
   const st=l.u.story;
   R={l,story:true,st,u:l.u,si:0,q:st.steps,i:0,total:st.steps.length,okN:0,badN:0,combo:0,maxCombo:0,state:'story',log:[],tries:0};
   openLesson();
-  R.log.push(`<p class="narr">${esc(st.scene)}</p>`);
+  R.log.push(`<p class="narr fresh">${esc(st.scene)}</p>`);
   storyStep();
 }
 function storyStep(){
@@ -1212,35 +1276,36 @@ function storyStep(){
   const s=R.q[R.si],st=R.st,u=R.u;
   const ava=`<span class="ava" style="background:${st.ava}">${esc(st.who[0])}</span>`;
   let line='';
-  if(s.narr&&!R.npcShown)R.log.push(`<p class="narr">${esc(s.narr)}</p>`);
-  if(s.npc&&!R.npcShown){line=`<div class="npc">${ava}<div class="line">${esc(s.npc)}${canSpeak(u.lang)?` <button class="trbtn" data-spk="${esc(s.npc)}">朗读</button>`:''}${s.zh?`<span class="tr" hidden>${esc(s.zh)}</span><br><button class="trbtn" data-tr>显示翻译</button>`:''}</div></div>`;R.log.push(line);R.npcShown=true}
+  if(s.narr&&!R.npcShown)R.log.push(`<p class="narr fresh">${esc(s.narr)}</p>`);
+  if(s.npc&&!R.npcShown){line=`<div class="npc fresh">${ava}<div class="line">${esc(s.npc)}${canSpeak(u.lang)?` <button class="trbtn" data-spk="${esc(s.npc)}">朗读</button>`:''}${s.zh?`<span class="tr" hidden>${esc(s.zh)}</span><br><button class="trbtn" data-tr>显示翻译</button>`:''}</div></div>`;R.log.push(line);R.npcShown=true}
   R.npcShown=true;
   const ask=s.q||s.ask||'你怎么回答？';
   R.opts=shuffle(s.ch);R.sel=null;R.state='ans';
   $('exBox').innerHTML=`<span class="tag">情景对话 · ${esc(st.title)}</span><div class="kind" style="font-size:20px">${esc(st.who)}<span class="muted">（${esc(st.role)}）</span></div>${R.log.join('')}
     <p class="hint" style="font-weight:700;color:var(--ink)">${esc(ask)}</p>`+optsHTML(R.opts,c=>esc(c.t),s.q?null:c=>scOf(c.t));
   setFoot('','','检查');$('checkBtn').disabled=true;
-  $('lbody').scrollTop=$('lbody').scrollHeight;
+  $('lbody').scrollTop=$('lbody').scrollHeight;staleLog();
 }
+function staleLog(){R.log=R.log.map(x=>x.replace(' fresh','').replace(' style="animation-delay:.25s"',''))}
 function storyCheck(){
   const s=R.q[R.si],c=R.opts[R.sel],st=R.st,ava=`<span class="ava" style="background:${st.ava}">${esc(st.who[0])}</span>`;
   const isQ=!!s.q;
-  if(!isQ)R.log.push(`<div class="npc me"><span class="ava" style="background:var(--sun);color:#5b3a00">我</span><div class="line">${esc(c.t)}</div></div>`);
-  if(c.r)R.log.push(`<div class="npc">${ava}<div class="line">${esc(c.r)}<span class="tr">${esc(c.rz||'')}</span></div></div>`);
+  if(!isQ)R.log.push(`<div class="npc me fresh"><span class="ava" style="background:var(--sun);color:#5b3a00">我</span><div class="line">${esc(c.t)}</div></div>`);
+  if(c.r)R.log.push(`<div class="npc fresh" style="animation-delay:.25s">${ava}<div class="line">${esc(c.r)}<span class="tr">${esc(c.rz||'')}</span></div></div>`);
   if(c.ok){
     R.okN++;R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);beep('ok');
-    if(isQ)R.log.push(`<p class="narr">✓ ${esc(c.t)}</p>`);
+    if(isQ)R.log.push(`<p class="narr fresh">✓ ${esc(c.t)}</p>`);
     R.si++;R.npcShown=false;R.state='fb';
     $('exBox').innerHTML=`<span class="tag">情景对话 · ${esc(st.title)}</span><div class="kind" style="font-size:20px">${esc(st.who)}<span class="muted">（${esc(st.role)}）</span></div>${R.log.join('')}`;
     setFoot('ok',`${POT('potjoy',44)}<span><b>${pick(['说得好！','对了！','Mzyan!','聊得很自然！'])}</b></span>`,'继续');
   }else{
     R.badN++;R.combo=0;beep('no');
-    if(isQ)R.log.push(`<p class="narr">✗ 不是「${esc(c.t)}」</p>`);
+    if(isQ)R.log.push(`<p class="narr fresh">✗ 不是「${esc(c.t)}」</p>`);
     R.state='fb';R.retry=true;
     $('exBox').innerHTML=`<span class="tag">情景对话 · ${esc(st.title)}</span><div class="kind" style="font-size:20px">${esc(st.who)}<span class="muted">（${esc(st.role)}）</span></div>${R.log.join('')}`;
     setFoot('no',`${POT('potsad',44)}<span><b>${isQ?'再想想':'对方好像有点懵'}</b>情景对话不扣红心，再选一次。</span>`,'再试一次');
   }
-  updProg();$('checkBtn').disabled=false;$('checkBtn').focus();$('lbody').scrollTop=$('lbody').scrollHeight;
+  updProg();$('checkBtn').disabled=false;$('checkBtn').focus();$('lbody').scrollTop=$('lbody').scrollHeight;staleLog();
 }
 
 /* ---------- 宝箱 ---------- */
@@ -1257,7 +1322,7 @@ function openChest(l){
 /* ---------- 判题 ---------- */
 function renderBuild(){
   const e=R.q[R.i];
-  $('ansRow').innerHTML=R.picked.map((ti,j)=>`<button class="tile" data-a="${j}">${esc(e.tiles[ti])}</button>`).join('');
+  $('ansRow').innerHTML=R.picked.map((ti,j)=>`<button class="tile${ti===R.lastPick?' in':''}" data-a="${j}">${esc(e.tiles[ti])}</button>`).join('');
   document.querySelectorAll('#bank .tile').forEach(b=>b.classList.toggle('used',R.picked.includes(+b.dataset.t)));
   $('checkBtn').disabled=!R.picked.length;
 }
@@ -1331,7 +1396,7 @@ function feedback(ok,right,extra,e){
     setFoot('ok',`${POT('potjoy',44)}<span><b>${cm||pick(['太棒了！','对了！','Mzyan!','完全正确！','Bzzaf mzyan!'])}</b>${esc(extra&&!['mc','pic','listen'].includes(e.t)?extra:'')}${e.w?.note?' · '+esc(e.w.note):''}</span>`,'继续');
   }else{
     R.badN++;R.combo=0;beep('no');
-    if(!R.review){S.hearts=Math.max(0,S.hearts-1);if(S.hearts===4)S.hts=Date.now()}
+    if(!R.review){S.hearts=Math.max(0,S.hearts-1);if(S.hearts===4)S.hts=Date.now();const hh=$('lHearts').parentElement;hh.classList.remove('hurt');void hh.offsetWidth;hh.classList.add('hurt')}
     R.q.push(e.t==='mc'?mcEx(e.w,e.mode):e.t==='build'?{...e,tiles:shuffle(e.tiles)}:e.t==='fill'||e.t==='reply'?{...e,opts:shuffle(e.opts),ans:undefined}:e);
     const last=R.q[R.q.length-1];if(last.t==='fill')last.ans=last.opts.indexOf(e.opts[e.ans]);
     setFoot('no',`${POT('potsad',44)}<span><b>正确答案：</b>${esc(right)}${extra?'<br>'+esc(extra):''}</span>`,'继续');
@@ -1384,6 +1449,7 @@ document.addEventListener('click',ev=>{
   if(st.dataset.set==='sound'){S.sound=!S.sound;save();renderSide()}
   if(st.dataset.set==='speak'){S.speakOn=!S.speakOn;save();renderSide()}
   if(st.dataset.set==='tap'){S.tapSpeak=!S.tapSpeak;save();renderSide()}
+  if(st.dataset.set==='haptic'){S.haptic=!S.haptic;save();renderSide();buzz('tap')}
   if(st.dataset.set==='reset')modal(`<h3>清空所有进度？</h3><p>经验值、连胜、已学的词都会被清空，不能恢复。</p><div class="row"><button class="big" style="background:var(--red);box-shadow:0 5px 0 #9c2a3c" data-act="reset">清空</button><button class="chip" data-act="close">取消</button></div>`);
 });
 $('pathWrap').addEventListener('click',ev=>{
@@ -1426,12 +1492,12 @@ $('exBox').addEventListener('click',ev=>{
   const sy=ev.target.closest('[data-say]');let spoke=false;if(sy&&S.tapSpeak&&!sy.disabled&&canSpeak('ary')){speak(sy.dataset.say,'ary');spoke=true}
   if(R.state!=='ans')return;
   const o=ev.target.closest('[data-o]');
-  if(o){R.sel=+o.dataset.o;document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b===o));$('checkBtn').disabled=false;if(!spoke)beep('tap');
+  if(o){R.sel=+o.dataset.o;document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b===o));$('checkBtn').disabled=false;if(!spoke)beep('tap');else buzz('tap');
     const e=R.q[R.i];if(e&&e.t==='fill')$('blank').textContent=e.opts[R.sel];return}
   const tb=ev.target.closest('[data-t]');
-  if(tb){const i=+tb.dataset.t;if(!R.picked.includes(i)){R.picked.push(i);renderBuild()}return}
+  if(tb){const i=+tb.dataset.t;if(!R.picked.includes(i)){R.picked.push(i);R.lastPick=i;renderBuild()}return}
   const ta=ev.target.closest('[data-a]');
-  if(ta){R.picked.splice(+ta.dataset.a,1);renderBuild();return}
+  if(ta){R.picked.splice(+ta.dataset.a,1);R.lastPick=-1;renderBuild();return}
   const ml=ev.target.closest('[data-ml]'),mr=ev.target.closest('[data-mr]');
   if(ml||mr){
     const e=R.q[R.i],P=R.pairs;
@@ -1456,5 +1522,6 @@ setInterval(()=>{if($('lesson').hidden)renderStats()},60000);
 renderAll();
 }
 </script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
 </body>
 </html>
